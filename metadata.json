@@ -1,0 +1,6 @@
+{
+  "name": "HisabKhata — Multi-Currency Ledger",
+  "description": "100% offline-ready multi-currency Khata and ledger app to track Lena Hai (To Receive) and Dena Hai (To Pay) across USD, CDF, and INR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

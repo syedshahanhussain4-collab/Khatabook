@@ -1,0 +1,3789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4ED8" id="meta-theme-color" />
+  <title>HisabKhata — Multi-Currency Ledger</title>
+  <meta name="description" content="100% offline-ready multi-currency Khata and ledger app to track Lena Hai (To Receive) and Dena Hai (To Pay) across USD, CDF, and INR." />
+  <meta property="og:title" content="HisabKhata — Multi-Currency Ledger" />
+  <meta property="og:description" content="100% offline-ready multi-currency Khata and ledger app to track Lena Hai (To Receive) and Dena Hai (To Pay) across USD, CDF, and INR." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-canvas: #F3F5F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEFF5;
+      --bg-hover: #E2E8F0;
+      --border: #DCE3EC;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --accent-text: #1D4ED8;
+
+      --green: #047857;
+      --green-btn: #059669;
+      --green-btn-hover: #047857;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+
+      --red: #B91C1C;
+      --red-btn: #DC2626;
+      --red-btn-hover: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --header-h: 54px;
+      --nav-h: 62px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.dark {
+      --bg-canvas: #0B1120;
+      --bg-surface: #131C31;
+      --bg-subtle: #1C2842;
+      --bg-hover: #253454;
+      --border: #1F2D4A;
+      --border-strong: #2E4066;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #60A5FA;
+
+      --green: #34D399;
+      --green-btn: #059669;
+      --green-btn-hover: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.28);
+
+      --red: #F87171;
+      --red-btn: #DC2626;
+      --red-btn-hover: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.28);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    html.dark body {
+      letter-spacing: 0.01em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-muted { color: var(--text-muted); }
+    .text-secondary { color: var(--text-secondary); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* App Shell */
+    #app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    /* Sticky Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .desktop-nav-btn {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .desktop-nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .desktop-nav-btn.active {
+      color: var(--accent-text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Main Container */
+    .main-content {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .text-link-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .text-link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    /* Hero Combined Card */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-net-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-net-value {
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .hero-net-status {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-val {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .hero-rates-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Currency Grid */
+    .currency-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .curr-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      width: 100%;
+      transition: border-color 150ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .curr-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .curr-card:active {
+      transform: scale(0.99);
+    }
+
+    .curr-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .curr-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .curr-net {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .curr-card-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .curr-metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .curr-metric-val {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 15px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .input.with-icon {
+      padding-left: 38px;
+    }
+
+    .textarea {
+      min-height: 96px;
+      resize: vertical;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .filter-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), transform 120ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); }
+
+    .btn-green {
+      background: var(--green-btn);
+      color: #FFFFFF;
+    }
+    .btn-green:hover { background: var(--green-btn-hover); }
+
+    .btn-red {
+      background: var(--red-btn);
+      color: #FFFFFF;
+    }
+    .btn-red:hover { background: var(--red-btn-hover); }
+
+    .btn-danger-outline {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .btn-block { width: 100%; }
+
+    /* Party List */
+    .party-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .party-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      transition: border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .party-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .party-card:active {
+      transform: scale(0.99);
+    }
+
+    .party-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .party-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .party-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .party-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .party-balances {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bal-line {
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .bal-amt {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .bal-tag {
+      font-size: 11px;
+      font-weight: 500;
+      display: block;
+    }
+
+    /* Party Detail Screen */
+    .party-header-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .party-detail-balances {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mini-bal-box {
+      padding: 10px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .mini-bal-curr {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-bal-val {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .mini-bal-sub {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .quick-actions-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-action-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .quick-action-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Transaction List */
+    .tx-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 140ms var(--ease);
+    }
+
+    .tx-row:last-child {
+      border-bottom: none;
+    }
+
+    .tx-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-top-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tx-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .tx-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tx-amount-col {
+      text-align: right;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tx-type-label {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tx-running {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .tx-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* Sticky Bottom Action Bar (Party Detail View) */
+    .party-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+      display: flex;
+      justify-content: center;
+    }
+
+    .party-bottom-inner {
+      width: 100%;
+      max-width: 1060px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .party-cta {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: transform 120ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .party-cta:active { transform: scale(0.98); }
+    .party-cta.diya { background: var(--red-btn); }
+    .party-cta.diya:hover { background: var(--red-btn-hover); }
+    .party-cta.mila { background: var(--green-btn); }
+    .party-cta.mila:hover { background: var(--green-btn-hover); }
+    .party-cta small { font-size: 11px; font-weight: 500; opacity: 0.9; }
+
+    /* Bottom Navigation Bar (Mobile) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: var(--nav-h);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      min-height: 44px;
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-item.active {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    /* Floating Action Button (+) */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      z-index: 38;
+      height: 54px;
+      padding: 0 20px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 140ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .fab:hover { background: var(--accent-hover); }
+    .fab:active { transform: scale(0.95); }
+
+    /* Reports Filter Card */
+    .reports-filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .date-range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    /* Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .setting-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .setting-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .setting-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .toggle-switch {
+      width: 50px;
+      height: 28px;
+      border-radius: 14px;
+      background: var(--border-strong);
+      position: relative;
+      transition: background-color 180ms var(--ease);
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background: var(--accent);
+    }
+
+    .toggle-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 180ms var(--ease);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(22px);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 12px 0 6px;
+    }
+
+    .empty-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 auto 18px;
+      max-width: 340px;
+    }
+
+    /* Modals & Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: 22px 22px 0 0;
+      padding: 12px 18px calc(18px + var(--safe-bottom));
+      box-shadow: var(--shadow-lg);
+      transform: translateY(24px);
+      transition: transform 200ms var(--ease);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .type-toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .type-opt {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .type-opt small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .type-opt.active-diya {
+      border-color: var(--red-btn);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .type-opt.active-mila {
+      border-color: var(--green-btn);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .curr-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .curr-opt {
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .curr-opt.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .amount-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .amount-prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .amount-input {
+      width: 100%;
+      height: 58px;
+      padding: 0 14px 0 46px;
+      font-size: 26px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 20px);
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+
+    html.dark #toast {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* PIN Lock Screen */
+    #pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-canvas);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #pin-overlay.visible {
+      display: flex;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 22px 0 12px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .pin-error {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 18px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      height: 58px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms var(--ease), transform 100ms var(--ease);
+    }
+
+    .pin-key:active {
+      background: var(--bg-subtle);
+      transform: scale(0.94);
+    }
+
+    .pin-key.muted-key {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 280ms ease; }
+
+    /* Print Area (Hidden on screen) */
+    #print-area {
+      display: none;
+    }
+
+    /* Desktop & Tablet Responsive Expansion */
+    @media (min-width: 768px) {
+      #app-shell {
+        padding-bottom: 48px;
+      }
+
+      .topbar-nav-desktop {
+        display: flex;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .fab {
+        bottom: 28px;
+        right: 28px;
+      }
+
+      .main-content {
+        padding: 24px;
+      }
+
+      .currency-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .party-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 20px 22px;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print / PDF Stylesheet */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 12px;
+      }
+
+      #app-shell, #pin-overlay, .modal-backdrop, #toast, .no-print {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        padding: 0;
+        color: #000000;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .print-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+
+      .print-sub {
+        font-size: 12px;
+        color: #475569;
+        margin: 0;
+      }
+
+      .print-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .print-box {
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        padding: 10px;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 7px 8px;
+        text-align: left;
+        font-size: 11px;
+      }
+
+      .print-table th {
+        background: #F1F5F9;
+        font-weight: 700;
+      }
+
+      .print-right {
+        text-align: right !important;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .print-green { color: #047857; font-weight: 700; }
+      .print-red { color: #B91C1C; font-weight: 700; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN Lock Overlay -->
+  <div id="pin-overlay" role="dialog" aria-modal="true" aria-label="PIN Lock">
+    <div class="pin-card">
+      <div id="pin-icon" style="display:inline-flex;width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);align-items:center;justify-content:center;margin-bottom:12px;"></div>
+      <h1 id="pin-title" style="margin:0;font-size:20px;font-weight:700;">Enter 4-Digit PIN</h1>
+      <p id="pin-subtitle" class="text-muted" style="margin:6px 0 0;font-size:13px;">Unlock HisabKhata</p>
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error" id="pin-error"></div>
+      <div class="pin-keypad" id="pin-keypad"></div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell">
+    <header class="topbar no-print" id="topbar"></header>
+    <main class="main-content" id="main-content"></main>
+    <nav class="bottom-nav no-print" id="bottom-nav" aria-label="Main navigation"></nav>
+    <div id="floating-layer" class="no-print"></div>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop no-print" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print" role="status" aria-live="polite"></div>
+
+  <!-- Printable Statement Container -->
+  <section id="print-area"></section>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       CONSTANTS & ICONS (100% Offline Inline SVGs)
+    ============================================================ */
+    const STORAGE_KEY = 'hisabkhata_v1_data';
+    const CURRENCIES = ['USD', 'CDF', 'INR'];
+    const CURR_META = {
+      USD: { code: 'USD', symbol: '$', label: 'USD ($)', name: 'US Dollar' },
+      CDF: { code: 'CDF', symbol: 'FC', label: 'CDF (FC)', name: 'Congolese Franc' },
+      INR: { code: 'INR', symbol: '₹', label: 'INR (₹)', name: 'Indian Rupee' }
+    };
+    const CATEGORIES = ['Customer', 'Supplier', 'Staff', 'Friend', 'Personal'];
+
+    const ICONS = {
+      home: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+      users: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      history: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      settings: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+      sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      edit: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+      trash: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+      phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+      copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      print: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+      lock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      upload: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      backspace: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>'
+    };
+
+    /* ============================================================
+       STATE & PERSISTENCE
+    ============================================================ */
+    function defaultData() {
+      return {
+        version: 1,
+        parties: [],
+        transactions: [],
+        settings: {
+          rates: { CDF: 2850, INR: 85 },
+          combinedCurrency: 'USD',
+          theme: 'light',
+          pinEnabled: false,
+          pinHash: '',
+          lastCurrency: 'USD'
+        }
+      };
+    }
+
+    let db = loadData();
+    let ui = {
+      tab: 'home', // 'home' | 'parties' | 'history' | 'settings'
+      activePartyId: null,
+      partySearch: '',
+      partyFilter: 'all', // 'all' | 'lena' | 'dena' | 'settled'
+      partyTxCurrFilter: 'ALL',
+      histSearch: '',
+      histCurrency: 'ALL',
+      histType: 'ALL', // 'ALL' | 'diya' | 'mila'
+      histFrom: '',
+      histTo: '',
+      reportScope: 'OVERALL',
+      unlocked: !db.settings.pinEnabled
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultData();
+        const parsed = JSON.parse(raw);
+        return sanitizeImportData(parsed);
+      } catch (e) {
+        return defaultData();
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('Storage full or blocked. Please export backup.');
+      }
+    }
+
+    function sanitizeImportData(raw) {
+      const base = defaultData();
+      if (!raw || typeof raw !== 'object') return base;
+      const parties = Array.isArray(raw.parties) ? raw.parties.filter(p => p && p.id && p.name).map(p => ({
+        id: String(p.id),
+        name: String(p.name).trim(),
+        phone: p.phone ? String(p.phone).trim() : '',
+        category: CATEGORIES.includes(p.category) ? p.category : 'Customer',
+        createdAt: Number(p.createdAt) || Date.now(),
+        updatedAt: Number(p.updatedAt) || Date.now()
+      })) : [];
+      const partyIds = new Set(parties.map(p => p.id));
+      const transactions = Array.isArray(raw.transactions) ? raw.transactions.filter(t =>
+        t && t.id && partyIds.has(String(t.partyId)) &&
+        (t.type === 'diya' || t.type === 'mila') &&
+        CURRENCIES.includes(t.currency) &&
+        Number(t.amount) > 0
+      ).map(t => ({
+        id: String(t.id),
+        partyId: String(t.partyId),
+        type: t.type,
+        currency: t.currency,
+        amount: round2(Number(t.amount)),
+        date: typeof t.date === 'string' && t.date ? t.date : nowLocalInput(),
+        note: t.note ? String(t.note).trim() : '',
+        createdAt: Number(t.createdAt) || Date.now()
+      })) : [];
+      const s = raw.settings || {};
+      const rates = {
+        CDF: Number(s.rates && s.rates.CDF) > 0 ? Number(s.rates.CDF) : 2850,
+        INR: Number(s.rates && s.rates.INR) > 0 ? Number(s.rates.INR) : 85
+      };
+      return {
+        version: 1,
+        parties,
+        transactions,
+        settings: {
+          rates,
+          combinedCurrency: CURRENCIES.includes(s.combinedCurrency) ? s.combinedCurrency : 'USD',
+          theme: s.theme === 'dark' ? 'dark' : 'light',
+          pinEnabled: Boolean(s.pinEnabled && s.pinHash),
+          pinHash: typeof s.pinHash === 'string' ? s.pinHash : '',
+          lastCurrency: CURRENCIES.includes(s.lastCurrency) ? s.lastCurrency : 'USD'
+        }
+      };
+    }
+
+    /* ============================================================
+       UTILITIES & MATH (Exact Cent Arithmetic)
+    ============================================================ */
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toCents(n) {
+      return Math.round((Number(n) || 0) * 100);
+    }
+
+    function fromCents(c) {
+      return Math.round(c) / 100;
+    }
+
+    function round2(n) {
+      return Math.round((Number(n) || 0) * 100) / 100;
+    }
+
+    function hashPin(pin) {
+      // Simple deterministic offline hash (salted FNV-1a)
+      const str = 'hk_pin_v1:' + String(pin);
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h' + (h >>> 0).toString(16);
+    }
+
+    function formatAmount(amount, currency) {
+      const abs = Math.abs(Number(amount) || 0);
+      const isWhole = Math.abs(abs - Math.round(abs)) < 0.005;
+      const decimals = currency === 'CDF' ? (isWhole ? 0 : 2) : (isWhole ? 0 : 2);
+      const fixed = abs.toFixed(decimals);
+      const parts = fixed.split('.');
+      let intPart = parts[0];
+
+      if (currency === 'INR') {
+        // Indian grouping: 1,23,45,678
+        if (intPart.length > 3) {
+          const last3 = intPart.slice(-3);
+          const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+          intPart = rest + ',' + last3;
+        }
+      } else {
+        intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      const numStr = parts[1] ? intPart + '.' + parts[1] : intPart;
+      if (currency === 'USD') return '$' + numStr;
+      if (currency === 'INR') return '₹' + numStr;
+      return numStr + ' FC';
+    }
+
+    function convertAmount(amount, fromCurr, toCurr) {
+      if (fromCurr === toCurr) return amount;
+      const rCDF = db.settings.rates.CDF || 2850;
+      const rINR = db.settings.rates.INR || 85;
+      let usd = amount;
+      if (fromCurr === 'CDF') usd = amount / rCDF;
+      else if (fromCurr === 'INR') usd = amount / rINR;
+      if (toCurr === 'USD') return usd;
+      if (toCurr === 'CDF') return usd * rCDF;
+      return usd * rINR;
+    }
+
+    function nowLocalInput() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+        'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function formatDateShort(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const day = String(d.getDate()).padStart(2, '0');
+      const mon = months[d.getMonth()];
+      const yr = d.getFullYear();
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${day} ${mon} ${yr}, ${h}:${m} ${ampm}`;
+    }
+
+    function formatDateOnly(isoStr) {
+      if (!isoStr) return '';
+      return String(isoStr).slice(0, 10);
+    }
+
+    function getInitials(name) {
+      const words = String(name || '?').trim().split(/\s+/);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return String(words[0] || '?').slice(0, 2).toUpperCase();
+    }
+
+    /* ============================================================
+       ACCOUNTING ENGINE
+       Convention:
+       - Maine Diya (-) = You gave money/credit -> Party owes you (+Lena Hai)
+       - Mujhe Mila (+) = You received money -> Reduces Lena Hai / creates Dena Hai (-)
+       - net > 0 => Lena Hai (Green)
+       - net < 0 => Dena Hai (Red)
+       - net === 0 => Settled (0)
+    ============================================================ */
+    function getPartyBalances(partyId) {
+      const cents = { USD: 0, CDF: 0, INR: 0 };
+      let txCount = 0;
+      let lastDate = '';
+      for (let i = 0; i < db.transactions.length; i++) {
+        const t = db.transactions[i];
+        if (t.partyId !== partyId) continue;
+        txCount++;
+        const c = toCents(t.amount);
+        cents[t.currency] += (t.type === 'diya' ? c : -c);
+        if (!lastDate || t.date > lastDate) lastDate = t.date;
+      }
+      return {
+        USD: fromCents(cents.USD),
+        CDF: fromCents(cents.CDF),
+        INR: fromCents(cents.INR),
+        txCount,
+        lastDate
+      };
+    }
+
+    function getDashboardTotals() {
+      const totals = {
+        USD: { lena: 0, dena: 0, net: 0 },
+        CDF: { lena: 0, dena: 0, net: 0 },
+        INR: { lena: 0, dena: 0, net: 0 }
+      };
+      const partyBalMap = {};
+      for (let i = 0; i < db.parties.length; i++) {
+        const p = db.parties[i];
+        const b = getPartyBalances(p.id);
+        partyBalMap[p.id] = b;
+        for (let j = 0; j < CURRENCIES.length; j++) {
+          const cur = CURRENCIES[j];
+          const valC = toCents(b[cur]);
+          if (valC > 0) totals[cur].lena += valC;
+          else if (valC < 0) totals[cur].dena += Math.abs(valC);
+        }
+      }
+      for (let j = 0; j < CURRENCIES.length; j++) {
+        const cur = CURRENCIES[j];
+        const lena = fromCents(totals[cur].lena);
+        const dena = fromCents(totals[cur].dena);
+        totals[cur] = { lena, dena, net: fromCents(totals[cur].lena - totals[cur].dena) };
+      }
+
+      const targetCurr = db.settings.combinedCurrency || 'USD';
+      let combLena = 0;
+      let combDena = 0;
+      for (let j = 0; j < CURRENCIES.length; j++) {
+        const cur = CURRENCIES[j];
+        combLena += convertAmount(totals[cur].lena, cur, targetCurr);
+        combDena += convertAmount(totals[cur].dena, cur, targetCurr);
+      }
+      const combined = {
+        currency: targetCurr,
+        lena: round2(combLena),
+        dena: round2(combDena),
+        net: round2(combLena - combDena)
+      };
+
+      return { totals, combined, partyBalMap };
+    }
+
+    function getPartyTransactionsWithRunning(partyId) {
+      const list = db.transactions.filter(t => t.partyId === partyId);
+      // Sort oldest -> newest to calculate running balance per currency
+      list.sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+      const runCents = { USD: 0, CDF: 0, INR: 0 };
+      const enriched = list.map(t => {
+        const c = toCents(t.amount);
+        runCents[t.currency] += (t.type === 'diya' ? c : -c);
+        return Object.assign({}, t, { runningBalance: fromCents(runCents[t.currency]) });
+      });
+      // Reverse to newest -> oldest for display
+      enriched.reverse();
+      return enriched;
+    }
+
+    function statusLabel(net) {
+      if (net > 0) return 'Lena Hai';
+      if (net < 0) return 'Dena Hai';
+      return 'Settled';
+    }
+
+    function statusClass(net) {
+      if (net > 0) return 'text-green';
+      if (net < 0) return 'text-red';
+      return 'text-muted';
+    }
+
+    /* ============================================================
+       THEME & TOAST & CLIPBOARD
+    ============================================================ */
+    function applyTheme() {
+      const isDark = db.settings.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#1D4ED8');
+    }
+
+    function toggleTheme() {
+      db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+      saveData();
+      applyTheme();
+      render();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyTextOfflineSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || 'Copied to clipboard');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 250);
+        showToast('Download started: ' + filename);
+      } catch (e) {
+        showToast('Download blocked in WebView. Use Copy Backup instead.');
+      }
+    }
+
+    /* ============================================================
+       WHATSAPP / HISAB SUMMARY BUILDER
+    ============================================================ */
+    function buildPartyHisabText(party) {
+      const bal = getPartyBalances(party.id);
+      const todayStr = formatDateShort(nowLocalInput()).split(',')[0];
+      const lines = [
+        'Hisab Summary — ' + party.name,
+        'Date: ' + todayStr,
+        ''
+      ];
+      let hasAny = false;
+      CURRENCIES.forEach(cur => {
+        if (bal[cur] !== 0) {
+          hasAny = true;
+          const dir = bal[cur] > 0 ? 'Lena Hai (To Receive)' : 'Dena Hai (To Pay)';
+          lines.push('• ' + cur + ': ' + formatAmount(bal[cur], cur) + ' — ' + dir);
+        }
+      });
+      if (!hasAny) {
+        lines.push('All balances are Settled (0).');
+      } else {
+        const target = db.settings.combinedCurrency || 'USD';
+        const approxNet = round2(
+          convertAmount(bal.USD, 'USD', target) +
+          convertAmount(bal.CDF, 'CDF', target) +
+          convertAmount(bal.INR, 'INR', target)
+        );
+        const activeCount = CURRENCIES.filter(c => bal[c] !== 0).length;
+        if (activeCount > 1) {
+          const dir = approxNet > 0 ? 'Lena Hai' : (approxNet < 0 ? 'Dena Hai' : 'Settled');
+          lines.push('');
+          lines.push('Approx. Combined Net (' + target + '): ' + formatAmount(approxNet, target) + ' (' + dir + ')');
+        }
+      }
+      lines.push('');
+      lines.push('Shared via HisabKhata');
+      return lines.join('\n');
+    }
+
+    function buildWhatsAppHref(party) {
+      const text = encodeURIComponent(buildPartyHisabText(party));
+      const digits = (party.phone || '').replace(/[^\d]/g, '');
+      return digits ? ('https://wa.me/' + digits + '?text=' + text) : ('https://wa.me/?text=' + text);
+    }
+
+    /* ============================================================
+       PRINTABLE STATEMENT ENGINE
+    ============================================================ */
+    function printStatement(scope) {
+      const printEl = document.getElementById('print-area');
+      const nowStr = formatDateShort(nowLocalInput());
+      const { totals, combined, partyBalMap } = getDashboardTotals();
+
+      if (scope === 'OVERALL') {
+        const rowsHtml = db.parties.map(p => {
+          const b = partyBalMap[p.id] || { USD: 0, CDF: 0, INR: 0 };
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(p.name) + '</strong><br><span style="color:#64748B">' + escapeHtml(p.category) + (p.phone ? ' · ' + escapeHtml(p.phone) : '') + '</span></td>' +
+            '<td class="print-right ' + (b.USD > 0 ? 'print-green' : b.USD < 0 ? 'print-red' : '') + '">' + (b.USD === 0 ? '0' : formatAmount(b.USD, 'USD') + ' (' + statusLabel(b.USD) + ')') + '</td>' +
+            '<td class="print-right ' + (b.CDF > 0 ? 'print-green' : b.CDF < 0 ? 'print-red' : '') + '">' + (b.CDF === 0 ? '0' : formatAmount(b.CDF, 'CDF') + ' (' + statusLabel(b.CDF) + ')') + '</td>' +
+            '<td class="print-right ' + (b.INR > 0 ? 'print-green' : b.INR < 0 ? 'print-red' : '') + '">' + (b.INR === 0 ? '0' : formatAmount(b.INR, 'INR') + ' (' + statusLabel(b.INR) + ')') + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const txRows = getFilteredGlobalTransactions().map(t => {
+          const p = db.parties.find(x => x.id === t.partyId);
+          return '<tr>' +
+            '<td>' + escapeHtml(formatDateShort(t.date)) + '</td>' +
+            '<td>' + escapeHtml(p ? p.name : 'Unknown') + '</td>' +
+            '<td>' + (t.type === 'diya' ? 'Maine Diya (-)' : 'Mujhe Mila (+)') + '</td>' +
+            '<td>' + escapeHtml(t.note || '—') + '</td>' +
+            '<td class="print-right ' + (t.type === 'diya' ? 'print-red' : 'print-green') + '">' + formatAmount(t.amount, t.currency) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        printEl.innerHTML =
+          '<div class="print-header">' +
+            '<div><h1 class="print-title">HisabKhata — Overall Ledger Statement</h1>' +
+            '<p class="print-sub">Rates: 1 USD = ' + db.settings.rates.CDF + ' CDF · 1 USD = ' + db.settings.rates.INR + ' INR</p></div>' +
+            '<div style="text-align:right"><p class="print-sub">Generated: ' + escapeHtml(nowStr) + '</p>' +
+            '<p class="print-sub">Approx. Net (' + combined.currency + '): <strong>' + formatAmount(combined.net, combined.currency) + ' (' + statusLabel(combined.net) + ')</strong></p></div>' +
+          '</div>' +
+          '<div class="print-summary-grid">' +
+            CURRENCIES.map(c =>
+              '<div class="print-box">' +
+                '<div style="font-weight:700;margin-bottom:4px">' + CURR_META[c].label + '</div>' +
+                '<div>Lena Hai: <span class="print-green">' + formatAmount(totals[c].lena, c) + '</span></div>' +
+                '<div>Dena Hai: <span class="print-red">' + formatAmount(totals[c].dena, c) + '</span></div>' +
+                '<div>Net: <strong>' + formatAmount(totals[c].net, c) + ' (' + statusLabel(totals[c].net) + ')</strong></div>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          '<h2 style="font-size:14px;margin:14px 0 6px">Party-Wise Balances (' + db.parties.length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>Party</th><th class="print-right">USD ($)</th><th class="print-right">CDF (FC)</th><th class="print-right">INR (₹)</th></tr></thead><tbody>' +
+            (rowsHtml || '<tr><td colspan="4">No parties recorded.</td></tr>') +
+          '</tbody></table>' +
+          '<h2 style="font-size:14px;margin:18px 0 6px">Transactions (' + getFilteredGlobalTransactions().length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>Date & Time</th><th>Party</th><th>Type</th><th>Note</th><th class="print-right">Amount</th></tr></thead><tbody>' +
+            (txRows || '<tr><td colspan="5">No matching transactions.</td></tr>') +
+          '</tbody></table>';
+      } else {
+        const party = db.parties.find(p => p.id === scope);
+        if (!party) {
+          showToast('Please select a valid party to print.');
+          return;
+        }
+        const bal = getPartyBalances(party.id);
+        const txs = getPartyTransactionsWithRunning(party.id);
+        const txRows = txs.map(t =>
+          '<tr>' +
+            '<td>' + escapeHtml(formatDateShort(t.date)) + '</td>' +
+            '<td>' + escapeHtml(t.note || '—') + '</td>' +
+            '<td class="print-right ' + (t.type === 'diya' ? 'print-red' : '') + '">' + (t.type === 'diya' ? formatAmount(t.amount, t.currency) : '—') + '</td>' +
+            '<td class="print-right ' + (t.type === 'mila' ? 'print-green' : '') + '">' + (t.type === 'mila' ? formatAmount(t.amount, t.currency) : '—') + '</td>' +
+            '<td class="print-right">' + formatAmount(t.runningBalance, t.currency) + ' (' + statusLabel(t.runningBalance) + ')</td>' +
+          '</tr>'
+        ).join('');
+
+        printEl.innerHTML =
+          '<div class="print-header">' +
+            '<div><h1 class="print-title">Khata Statement — ' + escapeHtml(party.name) + '</h1>' +
+            '<p class="print-sub">' + escapeHtml(party.category) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') + '</p></div>' +
+            '<div style="text-align:right"><p class="print-sub">Generated: ' + escapeHtml(nowStr) + '</p><p class="print-sub">HisabKhata</p></div>' +
+          '</div>' +
+          '<div class="print-summary-grid">' +
+            CURRENCIES.map(c =>
+              '<div class="print-box">' +
+                '<div style="font-weight:700;margin-bottom:4px">' + CURR_META[c].label + '</div>' +
+                '<div class="' + (bal[c] > 0 ? 'print-green' : bal[c] < 0 ? 'print-red' : '') + '" style="font-size:15px">' +
+                  formatAmount(bal[c], c) + ' — ' + statusLabel(bal[c]) +
+                '</div>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          '<h2 style="font-size:14px;margin:14px 0 6px">Transaction History (' + txs.length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>Date & Time</th><th>Description</th><th class="print-right">Maine Diya (-)</th><th class="print-right">Mujhe Mila (+)</th><th class="print-right">Balance</th></tr></thead><tbody>' +
+            (txRows || '<tr><td colspan="5">No transactions yet.</td></tr>') +
+          '</tbody></table>';
+      }
+
+      window.print();
+    }
+
+    /* ============================================================
+       CSV EXPORT
+    ============================================================ */
+    function buildCsvContent() {
+      const header = ['Date', 'Party Name', 'Category', 'Phone', 'Type', 'Currency', 'Amount', 'Note'];
+      const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const sorted = db.transactions.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const rows = sorted.map(t => {
+        const p = db.parties.find(x => x.id === t.partyId);
+        return [
+          t.date.replace('T', ' '),
+          p ? p.name : 'Unknown',
+          p ? p.category : '',
+          p ? p.phone : '',
+          t.type === 'diya' ? 'Maine Diya (-)' : 'Mujhe Mila (+)',
+          t.currency,
+          t.amount,
+          t.note || ''
+        ].map(esc).join(',');
+      });
+      return '\uFEFF' + [header.map(esc).join(','), ...rows].join('\r\n');
+    }
+
+    /* ============================================================
+       PIN LOCK ENGINE
+    ============================================================ */
+    let pinSession = {
+      mode: 'unlock', // 'unlock' | 'set1' | 'set2' | 'verify_disable'
+      entered: '',
+      firstPin: '',
+      onSuccess: null
+    };
+
+    function openPinScreen(mode, onSuccess) {
+      pinSession = { mode, entered: '', firstPin: '', onSuccess: onSuccess || null };
+      const overlay = document.getElementById('pin-overlay');
+      const iconEl = document.getElementById('pin-icon');
+      iconEl.innerHTML = ICONS.lock;
+      updatePinUI();
+      overlay.classList.add('visible');
+    }
+
+    function closePinScreen() {
+      document.getElementById('pin-overlay').classList.remove('visible');
+    }
+
+    function updatePinUI(errorMsg) {
+      const titleEl = document.getElementById('pin-title');
+      const subEl = document.getElementById('pin-subtitle');
+      const errEl = document.getElementById('pin-error');
+      const dots = document.querySelectorAll('#pin-dots .pin-dot');
+
+      if (pinSession.mode === 'unlock') {
+        titleEl.textContent = 'Enter 4-Digit PIN';
+        subEl.textContent = 'Unlock HisabKhata';
+      } else if (pinSession.mode === 'set1') {
+        titleEl.textContent = 'Create 4-Digit PIN';
+        subEl.textContent = 'Choose a PIN to protect your Khata';
+      } else if (pinSession.mode === 'set2') {
+        titleEl.textContent = 'Confirm 4-Digit PIN';
+        subEl.textContent = 'Re-enter your new PIN';
+      } else if (pinSession.mode === 'verify_disable') {
+        titleEl.textContent = 'Verify Current PIN';
+        subEl.textContent = 'Enter current PIN to continue';
+      }
+
+      dots.forEach((d, idx) => d.classList.toggle('filled', idx < pinSession.entered.length));
+      errEl.textContent = errorMsg || '';
+
+      const keypad = document.getElementById('pin-keypad');
+      const keys = ['1','2','3','4','5','6','7','8','9', pinSession.mode === 'unlock' ? '' : 'Cancel', '0', 'BACK'];
+      keypad.innerHTML = keys.map(k => {
+        if (k === '') return '<div></div>';
+        if (k === 'Cancel') return '<button type="button" class="pin-key muted-key" data-pin-key="CANCEL">Cancel</button>';
+        if (k === 'BACK') return '<button type="button" class="pin-key muted-key" data-pin-key="BACK" aria-label="Backspace">' + ICONS.backspace + '</button>';
+        return '<button type="button" class="pin-key num" data-pin-key="' + k + '">' + k + '</button>';
+      }).join('');
+    }
+
+    function handlePinKey(key) {
+      if (key === 'CANCEL') {
+        closePinScreen();
+        return;
+      }
+      if (key === 'BACK') {
+        pinSession.entered = pinSession.entered.slice(0, -1);
+        updatePinUI('');
+        return;
+      }
+      if (pinSession.entered.length >= 4) return;
+      pinSession.entered += key;
+      updatePinUI('');
+
+      if (pinSession.entered.length === 4) {
+        const val = pinSession.entered;
+        setTimeout(() => processCompletedPin(val), 110);
+      }
+    }
+
+    function shakePinDots(msg) {
+      const dotsEl = document.getElementById('pin-dots');
+      pinSession.entered = '';
+      updatePinUI(msg);
+      dotsEl.classList.remove('shake');
+      void dotsEl.offsetWidth;
+      dotsEl.classList.add('shake');
+    }
+
+    function processCompletedPin(val) {
+      if (pinSession.mode === 'unlock') {
+        if (hashPin(val) === db.settings.pinHash) {
+          ui.unlocked = true;
+          closePinScreen();
+          render();
+        } else {
+          shakePinDots('Incorrect PIN. Try again.');
+        }
+      } else if (pinSession.mode === 'set1') {
+        pinSession.firstPin = val;
+        pinSession.mode = 'set2';
+        pinSession.entered = '';
+        updatePinUI('');
+      } else if (pinSession.mode === 'set2') {
+        if (val === pinSession.firstPin) {
+          db.settings.pinHash = hashPin(val);
+          db.settings.pinEnabled = true;
+          ui.unlocked = true;
+          saveData();
+          closePinScreen();
+          showToast('4-digit PIN lock enabled');
+          render();
+        } else {
+          pinSession.mode = 'set1';
+          pinSession.firstPin = '';
+          shakePinDots('PINs did not match. Start again.');
+        }
+      } else if (pinSession.mode === 'verify_disable') {
+        if (hashPin(val) === db.settings.pinHash) {
+          closePinScreen();
+          if (pinSession.onSuccess) pinSession.onSuccess();
+        } else {
+          shakePinDots('Wrong current PIN.');
+        }
+      }
+    }
+
+    document.getElementById('pin-keypad').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-pin-key]');
+      if (btn) handlePinKey(btn.getAttribute('data-pin-key'));
+    });
+
+    /* ============================================================
+       MODAL SYSTEM (Party Form, Transaction Form, Confirm, Rates)
+    ============================================================ */
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalSheet = document.getElementById('modal-sheet');
+    let currentModalCloseCb = null;
+
+    function openModal(html, onReady) {
+      modalSheet.innerHTML = '<div class="sheet-handle"></div>' + html;
+      modalBackdrop.classList.add('open');
+      if (onReady) onReady(modalSheet);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      if (currentModalCloseCb) {
+        currentModalCloseCb();
+        currentModalCloseCb = null;
+      }
+    }
+
+    modalBackdrop.addEventListener('click', function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+    });
+
+    function openConfirmModal(opts) {
+      let step = 1;
+      function draw() {
+        const isSecond = opts.doubleConfirm && step === 2;
+        openModal(
+          '<div class="sheet-header">' +
+            '<h2 class="sheet-title">' + escapeHtml(isSecond ? (opts.secondTitle || 'Final Confirmation') : opts.title) + '</h2>' +
+            '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
+          '</div>' +
+          '<p class="text-secondary" style="margin:0 0 20px;line-height:1.5">' + escapeHtml(isSecond ? (opts.secondMessage || 'This action cannot be undone.') : opts.message) + '</p>' +
+          '<div class="form-row-2">' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn ' + (opts.danger ? 'btn-red' : 'btn-primary') + '" id="m-confirm">' +
+              escapeHtml(isSecond ? (opts.secondConfirmText || 'Yes, Erase All') : (opts.confirmText || 'Confirm')) +
+            '</button>' +
+          '</div>',
+          sheet => {
+            sheet.querySelector('#m-close').onclick = closeModal;
+            sheet.querySelector('#m-cancel').onclick = closeModal;
+            sheet.querySelector('#m-confirm').onclick = function () {
+              if (opts.doubleConfirm && step === 1) {
+                step = 2;
+                draw();
+              } else {
+                closeModal();
+                if (opts.onConfirm) opts.onConfirm();
+              }
+            };
+          }
+        );
+      }
+      draw();
+    }
+
+    function openPartyModal(existingParty, afterSave) {
+      const isEdit = Boolean(existingParty);
+      const p = existingParty || { name: '', phone: '', category: 'Customer' };
+      openModal(
+        '<div class="sheet-header">' +
+          '<h2 class="sheet-title">' + (isEdit ? 'Edit Party' : 'Add New Party') + '</h2>' +
+          '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
+        '</div>' +
+        '<form id="party-form">' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="pf-name">Party Name *</label>' +
+            '<input class="input" id="pf-name" type="text" required maxlength="80" placeholder="e.g., Rahul Traders, Jean-Luc" value="' + escapeHtml(p.name) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="pf-phone">Phone Number (Optional)</label>' +
+            '<input class="input" id="pf-phone" type="tel" maxlength="30" placeholder="e.g., +243 812 345 678 or +91 98765..." value="' + escapeHtml(p.phone) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label">Category</label>' +
+            '<div class="filter-scroll" id="pf-cats">' +
+              CATEGORIES.map(c =>
+                '<button type="button" class="filter-btn ' + (p.category === c ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>'
+              ).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="form-row-2" style="margin-top:18px">' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
+            '<button type="submit" class="btn btn-primary">' + (isEdit ? 'Save Changes' : 'Add Party') + '</button>' +
+          '</div>' +
+          (isEdit ? '<div style="margin-top:12px"><button type="button" class="btn btn-danger-outline btn-block" id="pf-delete">' + ICONS.trash + ' Delete Party</button></div>' : '') +
+        '</form>',
+        sheet => {
+          let selectedCat = p.category || 'Customer';
+          sheet.querySelector('#m-close').onclick = closeModal;
+          sheet.querySelector('#m-cancel').onclick = closeModal;
+          sheet.querySelector('#pf-cats').addEventListener('click', e => {
+            const btn = e.target.closest('[data-cat]');
+            if (!btn) return;
+            selectedCat = btn.getAttribute('data-cat');
+            sheet.querySelectorAll('#pf-cats .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          });
+          setTimeout(() => {
+            const inp = sheet.querySelector('#pf-name');
+            if (inp) inp.focus();
+          }, 60);
+
+          sheet.querySelector('#party-form').onsubmit = function (e) {
+            e.preventDefault();
+            const name = sheet.querySelector('#pf-name').value.trim();
+            const phone = sheet.querySelector('#pf-phone').value.trim();
+            if (!name) {
+              showToast('Please enter a party name');
+              return;
+            }
+            let savedParty;
+            if (isEdit) {
+              existingParty.name = name;
+              existingParty.phone = phone;
+              existingParty.category = selectedCat;
+              existingParty.updatedAt = Date.now();
+              savedParty = existingParty;
+              showToast('Party updated');
+            } else {
+              savedParty = {
+                id: uid('pty'),
+                name,
+                phone,
+                category: selectedCat,
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+              };
+              db.parties.unshift(savedParty);
+              showToast('Party added: ' + name);
+            }
+            saveData();
+            closeModal();
+            if (afterSave) afterSave(savedParty);
+            else render();
+          };
+
+          const delBtn = sheet.querySelector('#pf-delete');
+          if (delBtn) {
+            delBtn.onclick = function () {
+              const txCount = db.transactions.filter(t => t.partyId === existingParty.id).length;
+              openConfirmModal({
+                title: 'Delete "' + existingParty.name + '"?',
+                message: txCount > 0
+                  ? 'This will permanently delete this party and all ' + txCount + ' recorded transaction(s).'
+                  : 'This will remove this party from your Khata.',
+                confirmText: 'Delete Party',
+                danger: true,
+                onConfirm: function () {
+                  db.parties = db.parties.filter(x => x.id !== existingParty.id);
+                  db.transactions = db.transactions.filter(t => t.partyId !== existingParty.id);
+                  if (ui.activePartyId === existingParty.id) ui.activePartyId = null;
+                  saveData();
+                  showToast('Party deleted');
+                  render();
+                }
+              });
+            };
+          }
+        }
+      );
+    }
+
+    function openTransactionModal(opts) {
+      // opts: { partyId?, type?, tx? }
+      const isEdit = Boolean(opts && opts.tx);
+      const tx = isEdit ? opts.tx : null;
+      let selectedPartyId = isEdit ? tx.partyId : (opts && opts.partyId ? opts.partyId : (db.parties[0] ? db.parties[0].id : ''));
+      let selectedType = isEdit ? tx.type : ((opts && opts.type) || 'diya');
+      let selectedCurr = isEdit ? tx.currency : (db.settings.lastCurrency || 'USD');
+      const amountVal = isEdit ? String(tx.amount) : '';
+      const dateVal = isEdit ? tx.date : nowLocalInput();
+      const noteVal = isEdit ? tx.note : '';
+
+      if (!isEdit && db.parties.length === 0) {
+        openPartyModal(null, function (newParty) {
+          openTransactionModal({ partyId: newParty.id, type: selectedType });
+        });
+        return;
+      }
+
+      const lockedParty = Boolean(!isEdit && opts && opts.partyId);
+      const lockedPartyObj = lockedParty ? db.parties.find(p => p.id === selectedPartyId) : null;
+
+      openModal(
+        '<div class="sheet-header">' +
+          '<h2 class="sheet-title">' + (isEdit ? 'Edit Entry' : (lockedPartyObj ? lockedPartyObj.name : 'Quick Entry')) + '</h2>' +
+          '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
+        '</div>' +
+        '<form id="tx-form">' +
+          (!lockedParty
+            ? '<div class="form-group">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+                  '<label class="form-label" for="tf-party" style="margin:0">Select Party *</label>' +
+                  '<button type="button" class="text-link-btn" id="tf-new-party" style="padding:2px 6px">+ New Party</button>' +
+                '</div>' +
+                '<select class="select" id="tf-party" required>' +
+                  db.parties.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p =>
+                    '<option value="' + escapeHtml(p.id) + '" ' + (p.id === selectedPartyId ? 'selected' : '') + '>' + escapeHtml(p.name) + ' (' + escapeHtml(p.category) + ')</option>'
+                  ).join('') +
+                '</select>' +
+              '</div>'
+            : ''
+          ) +
+          '<div class="type-toggle-grid" id="tf-type-grid">' +
+            '<button type="button" class="type-opt ' + (selectedType === 'diya' ? 'active-diya' : '') + '" data-type="diya">Maine Diya (-)<small>You Gave · Lena Hai +</small></button>' +
+            '<button type="button" class="type-opt ' + (selectedType === 'mila' ? 'active-mila' : '') + '" data-type="mila">Mujhe Mila (+)<small>You Got · Dena Hai +</small></button>' +
+          '</div>' +
+          '<div class="curr-picker" id="tf-curr-grid">' +
+            CURRENCIES.map(c =>
+              '<button type="button" class="curr-opt ' + (selectedCurr === c ? 'active' : '') + '" data-curr="' + c + '">' + CURR_META[c].label + '</button>'
+            ).join('') +
+          '</div>' +
+          '<div class="amount-input-wrap">' +
+            '<span class="amount-prefix" id="tf-symbol">' + CURR_META[selectedCurr].symbol + '</span>' +
+            '<input class="amount-input" id="tf-amount" type="number" inputmode="decimal" step="any" min="0.01" required placeholder="0" value="' + escapeHtml(amountVal) + '" />' +
+          '</div>' +
+          '<div class="form-row-2">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="tf-note">Note / Details</label>' +
+              '<input class="input" id="tf-note" type="text" maxlength="140" placeholder="Cash, Invoice, Transfer..." value="' + escapeHtml(noteVal) + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="tf-date">Date & Time</label>' +
+              '<input class="input" id="tf-date" type="datetime-local" required value="' + escapeHtml(dateVal) + '" />' +
+            '</div>' +
+          '</div>' +
+          '<button type="submit" id="tf-submit" class="btn btn-block ' + (selectedType === 'diya' ? 'btn-red' : 'btn-green') + '" style="min-height:48px;font-size:15px">' +
+            (isEdit ? 'Update Entry' : (selectedType === 'diya' ? 'Save Maine Diya (-)' : 'Save Mujhe Mila (+)')) +
+          '</button>' +
+          (isEdit ? '<button type="button" class="btn btn-danger-outline btn-block" id="tf-delete" style="margin-top:10px">' + ICONS.trash + ' Delete Entry</button>' : '') +
+        '</form>',
+        sheet => {
+          sheet.querySelector('#m-close').onclick = closeModal;
+
+          const newPartyBtn = sheet.querySelector('#tf-new-party');
+          if (newPartyBtn) {
+            newPartyBtn.onclick = function () {
+              openPartyModal(null, function (created) {
+                openTransactionModal({ partyId: created.id, type: selectedType });
+              });
+            };
+          }
+
+          function syncSubmitStyle() {
+            const btn = sheet.querySelector('#tf-submit');
+            btn.className = 'btn btn-block ' + (selectedType === 'diya' ? 'btn-red' : 'btn-green');
+            if (!isEdit) {
+              btn.textContent = selectedType === 'diya' ? 'Save Maine Diya (-)' : 'Save Mujhe Mila (+)';
+            }
+          }
+
+          sheet.querySelector('#tf-type-grid').addEventListener('click', e => {
+            const btn = e.target.closest('[data-type]');
+            if (!btn) return;
+            selectedType = btn.getAttribute('data-type');
+            sheet.querySelectorAll('#tf-type-grid .type-opt').forEach(b => {
+              b.classList.remove('active-diya', 'active-mila');
+              if (b.getAttribute('data-type') === selectedType) {
+                b.classList.add(selectedType === 'diya' ? 'active-diya' : 'active-mila');
+              }
+            });
+            syncSubmitStyle();
+          });
+
+          sheet.querySelector('#tf-curr-grid').addEventListener('click', e => {
+            const btn = e.target.closest('[data-curr]');
+            if (!btn) return;
+            selectedCurr = btn.getAttribute('data-curr');
+            sheet.querySelectorAll('#tf-curr-grid .curr-opt').forEach(b => b.classList.toggle('active', b === btn));
+            sheet.querySelector('#tf-symbol').textContent = CURR_META[selectedCurr].symbol;
+          });
+
+          setTimeout(() => {
+            const amt = sheet.querySelector('#tf-amount');
+            if (amt) amt.focus();
+          }, 70);
+
+          sheet.querySelector('#tx-form').onsubmit = function (e) {
+            e.preventDefault();
+            const pId = lockedParty ? selectedPartyId : sheet.querySelector('#tf-party').value;
+            const amt = round2(parseFloat(sheet.querySelector('#tf-amount').value));
+            const date = sheet.querySelector('#tf-date').value || nowLocalInput();
+            const note = sheet.querySelector('#tf-note').value.trim();
+
+            if (!pId) {
+              showToast('Please select a party');
+              return;
+            }
+            if (!(amt > 0)) {
+              showToast('Enter a valid amount greater than 0');
+              return;
+            }
+
+            if (isEdit) {
+              tx.partyId = pId;
+              tx.type = selectedType;
+              tx.currency = selectedCurr;
+              tx.amount = amt;
+              tx.date = date;
+              tx.note = note;
+              showToast('Entry updated');
+            } else {
+              db.transactions.push({
+                id: uid('tx'),
+                partyId: pId,
+                type: selectedType,
+                currency: selectedCurr,
+                amount: amt,
+                date,
+                note,
+                createdAt: Date.now()
+              });
+              const pObj = db.parties.find(x => x.id === pId);
+              if (pObj) pObj.updatedAt = Date.now();
+              showToast((selectedType === 'diya' ? 'Diya ' : 'Mila ') + formatAmount(amt, selectedCurr) + ' saved');
+            }
+
+            db.settings.lastCurrency = selectedCurr;
+            saveData();
+            closeModal();
+            render();
+          };
+
+          const delBtn = sheet.querySelector('#tf-delete');
+          if (delBtn) {
+            delBtn.onclick = function () {
+              openConfirmModal({
+                title: 'Delete Transaction?',
+                message: 'Remove ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
+                confirmText: 'Delete Entry',
+                danger: true,
+                onConfirm: function () {
+                  db.transactions = db.transactions.filter(x => x.id !== tx.id);
+                  saveData();
+                  showToast('Transaction deleted');
+                  render();
+                }
+              });
+            };
+          }
+        }
+      );
+    }
+
+    function openRatesModal() {
+      openModal(
+        '<div class="sheet-header">' +
+          '<h2 class="sheet-title">Exchange Rates</h2>' +
+          '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
+        '</div>' +
+        '<p class="setting-desc">Used only for the Approx. Combined Total calculation. Individual currency balances always remain exact.</p>' +
+        '<form id="rates-modal-form">' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="rm-cdf">1 USD = ? CDF (FC)</label>' +
+            '<input class="input num" id="rm-cdf" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.CDF) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="rm-inr">1 USD = ? INR (₹)</label>' +
+            '<input class="input num" id="rm-inr" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.INR) + '" />' +
+          '</div>' +
+          '<div class="form-row-2">' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
+            '<button type="submit" class="btn btn-primary">Save Rates</button>' +
+          '</div>' +
+        '</form>',
+        sheet => {
+          sheet.querySelector('#m-close').onclick = closeModal;
+          sheet.querySelector('#m-cancel').onclick = closeModal;
+          sheet.querySelector('#rates-modal-form').onsubmit = function (e) {
+            e.preventDefault();
+            const cdf = parseFloat(sheet.querySelector('#rm-cdf').value);
+            const inr = parseFloat(sheet.querySelector('#rm-inr').value);
+            if (!(cdf > 0) || !(inr > 0)) {
+              showToast('Rates must be greater than 0');
+              return;
+            }
+            db.settings.rates.CDF = cdf;
+            db.settings.rates.INR = inr;
+            saveData();
+            closeModal();
+            showToast('Exchange rates updated');
+            render();
+          };
+        }
+      );
+    }
+
+    function loadSampleData() {
+      const now = Date.now();
+      const isoOffset = hrs => {
+        const d = new Date(now - hrs * 3600000);
+        const pad = n => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      };
+      const p1 = { id: uid('pty'), name: 'Patrick Mbala', phone: '+243 812 440 910', category: 'Customer', createdAt: now - 500000, updatedAt: now - 2000 };
+      const p2 = { id: uid('pty'), name: 'Shree Laxmi Impex', phone: '+91 98201 44512', category: 'Supplier', createdAt: now - 400000, updatedAt: now - 3000 };
+      const p3 = { id: uid('pty'), name: 'Arjun Verma', phone: '+91 98112 77301', category: 'Staff', createdAt: now - 300000, updatedAt: now - 4000 };
+      const p4 = { id: uid('pty'), name: 'Jean-Claude K.', phone: '+243 998 310 220', category: 'Customer', createdAt: now - 200000, updatedAt: now - 5000 };
+      db.parties = [p1, p2, p3, p4];
+      db.transactions = [
+        { id: uid('tx'), partyId: p1.id, type: 'diya', currency: 'USD', amount: 1200, date: isoOffset(52), note: 'Wholesale stock batch #14', createdAt: now - 52000 },
+        { id: uid('tx'), partyId: p1.id, type: 'mila', currency: 'USD', amount: 450, date: isoOffset(18), note: 'Cash advance received', createdAt: now - 18000 },
+        { id: uid('tx'), partyId: p1.id, type: 'diya', currency: 'CDF', amount: 350000, date: isoOffset(8), note: 'Local delivery charges', createdAt: now - 8000 },
+        { id: uid('tx'), partyId: p2.id, type: 'mila', currency: 'INR', amount: 65000, date: isoOffset(72), note: 'Goods received Mumbai invoice', createdAt: now - 72000 },
+        { id: uid('tx'), partyId: p2.id, type: 'diya', currency: 'INR', amount: 25000, date: isoOffset(24), note: 'UPI part payment', createdAt: now - 24000 },
+        { id: uid('tx'), partyId: p2.id, type: 'mila', currency: 'USD', amount: 300, date: isoOffset(12), note: 'Air freight balance', createdAt: now - 12000 },
+        { id: uid('tx'), partyId: p3.id, type: 'diya', currency: 'INR', amount: 12000, date: isoOffset(30), note: 'Salary advance', createdAt: now - 30000 },
+        { id: uid('tx'), partyId: p4.id, type: 'diya', currency: 'CDF', amount: 180000, date: isoOffset(40), note: 'Shop supplies', createdAt: now - 40000 },
+        { id: uid('tx'), partyId: p4.id, type: 'mila', currency: 'CDF', amount: 180000, date: isoOffset(4), note: 'Full payment received', createdAt: now - 4000 }
+      ];
+      saveData();
+      showToast('Sample Khata data loaded');
+      render();
+    }
+
+    /* ============================================================
+       FILTERING HELPERS
+    ============================================================ */
+    function getFilteredParties(partyBalMap) {
+      const q = ui.partySearch.trim().toLowerCase();
+      return db.parties.filter(p => {
+        if (q) {
+          const hay = (p.name + ' ' + (p.phone || '') + ' ' + p.category).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        const b = partyBalMap[p.id] || { USD: 0, CDF: 0, INR: 0 };
+        const hasLena = b.USD > 0 || b.CDF > 0 || b.INR > 0;
+        const hasDena = b.USD < 0 || b.CDF < 0 || b.INR < 0;
+        const isSettled = b.USD === 0 && b.CDF === 0 && b.INR === 0;
+        if (ui.partyFilter === 'lena') return hasLena;
+        if (ui.partyFilter === 'dena') return hasDena;
+        if (ui.partyFilter === 'settled') return isSettled;
+        return true;
+      }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+
+    function getFilteredGlobalTransactions() {
+      const q = ui.histSearch.trim().toLowerCase();
+      const partyMap = {};
+      db.parties.forEach(p => { partyMap[p.id] = p; });
+      return db.transactions.filter(t => {
+        if (ui.histCurrency !== 'ALL' && t.currency !== ui.histCurrency) return false;
+        if (ui.histType !== 'ALL' && t.type !== ui.histType) return false;
+        const dOnly = formatDateOnly(t.date);
+        if (ui.histFrom && dOnly < ui.histFrom) return false;
+        if (ui.histTo && dOnly > ui.histTo) return false;
+        if (q) {
+          const p = partyMap[t.partyId];
+          const hay = ((p ? p.name : '') + ' ' + (t.note || '') + ' ' + t.currency).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (a.date !== b.date) return a.date > b.date ? -1 : 1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+    }
+
+    /* ============================================================
+       RENDERERS
+    ============================================================ */
+    function renderTopBar() {
+      const topbar = document.getElementById('topbar');
+      const isDark = db.settings.theme === 'dark';
+      const themeBtn = '<button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle Light/Dark Mode" title="Toggle theme">' + (isDark ? ICONS.sun : ICONS.moon) + '</button>';
+
+      if (ui.activePartyId) {
+        const party = db.parties.find(p => p.id === ui.activePartyId);
+        if (!party) {
+          ui.activePartyId = null;
+          return renderTopBar();
+        }
+        topbar.innerHTML =
+          '<div class="topbar-inner">' +
+            '<div class="topbar-left">' +
+              '<button type="button" class="icon-btn" id="btn-back-party" aria-label="Back">' + ICONS.back + '</button>' +
+              '<div style="min-width:0">' +
+                '<div class="brand-title" style="font-size:16px">' + escapeHtml(party.name) + '</div>' +
+                '<div class="text-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+                  escapeHtml(party.category) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="topbar-actions">' +
+              '<button type="button" class="icon-btn" id="btn-edit-active-party" aria-label="Edit Party" title="Edit Party">' + ICONS.edit + '</button>' +
+              themeBtn +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      const tabs = [
+        { id: 'home', label: 'Dashboard' },
+        { id: 'parties', label: 'Parties' },
+        { id: 'history', label: 'Reports' },
+        { id: 'settings', label: 'Settings' }
+      ];
+
+      topbar.innerHTML =
+        '<div class="topbar-inner">' +
+          '<div class="topbar-left">' +
+            '<span class="brand-title">HisabKhata</span>' +
+          '</div>' +
+          '<nav class="topbar-nav-desktop" aria-label="Primary navigation">' +
+            tabs.map(t =>
+              '<button type="button" class="desktop-nav-btn ' + (ui.tab === t.id ? 'active' : '') + '" data-nav="' + t.id + '">' + t.label + '</button>'
+            ).join('') +
+          '</nav>' +
+          '<div class="topbar-actions">' +
+            (db.settings.pinEnabled ? '<button type="button" class="icon-btn" id="btn-lock-now" aria-label="Lock App" title="Lock App">' + ICONS.lock + '</button>' : '') +
+            themeBtn +
+          '</div>' +
+        '</div>';
+    }
+
+    function renderBottomNavAndFab() {
+      const nav = document.getElementById('bottom-nav');
+      const floatLayer = document.getElementById('floating-layer');
+
+      if (ui.activePartyId) {
+        nav.style.display = 'none';
+        floatLayer.innerHTML =
+          '<div class="party-bottom-bar">' +
+            '<div class="party-bottom-inner">' +
+              '<button type="button" class="party-cta diya" id="btn-party-diya">Maine Diya (-)<small>You Gave</small></button>' +
+              '<button type="button" class="party-cta mila" id="btn-party-mila">Mujhe Mila (+)<small>You Got</small></button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      nav.style.display = '';
+      const items = [
+        { id: 'home', label: 'Home', icon: ICONS.home },
+        { id: 'parties', label: 'Parties', icon: ICONS.users },
+        { id: 'history', label: 'Reports', icon: ICONS.history },
+        { id: 'settings', label: 'Settings', icon: ICONS.settings }
+      ];
+      nav.innerHTML = '<div class="bottom-nav-grid">' +
+        items.map(it =>
+          '<button type="button" class="nav-item ' + (ui.tab === it.id ? 'active' : '') + '" data-nav="' + it.id + '">' +
+            it.icon + '<span>' + it.label + '</span>' +
+          '</button>'
+        ).join('') +
+      '</div>';
+
+      if (ui.tab !== 'settings') {
+        floatLayer.innerHTML =
+          '<button type="button" class="fab" id="btn-fab-add" aria-label="Quick Entry">' +
+            ICONS.plus + '<span>Add Entry</span>' +
+          '</button>';
+      } else {
+        floatLayer.innerHTML = '';
+      }
+    }
+
+    function renderPartyCardHtml(p, bal) {
+      const activeCurrs = CURRENCIES.filter(c => bal[c] !== 0);
+      let balHtml = '';
+      if (activeCurrs.length === 0) {
+        balHtml = '<div class="bal-line"><span class="bal-amt num text-muted">0</span><span class="bal-tag text-muted">Settled</span></div>';
+      } else {
+        balHtml = activeCurrs.map(c =>
+          '<div class="bal-line">' +
+            '<span class="bal-amt num ' + statusClass(bal[c]) + '">' + formatAmount(bal[c], c) + '</span>' +
+            '<span class="bal-tag ' + statusClass(bal[c]) + '">' + statusLabel(bal[c]) + '</span>' +
+          '</div>'
+        ).join('');
+      }
+
+      const metaParts = [p.category];
+      if (p.phone) metaParts.push(p.phone);
+      if (bal.txCount > 0) metaParts.push(bal.txCount + (bal.txCount === 1 ? ' entry' : ' entries'));
+
+      return '<button type="button" class="party-card" data-open-party="' + escapeHtml(p.id) + '">' +
+        '<div class="party-left">' +
+          '<div class="avatar">' + escapeHtml(getInitials(p.name)) + '</div>' +
+          '<div class="party-info">' +
+            '<div class="party-name">' + escapeHtml(p.name) + '</div>' +
+            '<div class="party-meta">' + escapeHtml(metaParts.join(' · ')) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="party-balances">' + balHtml + '</div>' +
+      '</button>';
+    }
+
+    function renderHome(main) {
+      const { totals, combined, partyBalMap } = getDashboardTotals();
+      const activeParties = db.parties
+        .filter(p => {
+          const b = partyBalMap[p.id];
+          return b && (b.USD !== 0 || b.CDF !== 0 || b.INR !== 0);
+        })
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+        .slice(0, 6);
+
+      const combNetCls = statusClass(combined.net);
+      const combNetText = combined.net > 0 ? 'Net Lena Hai (To Receive)' : (combined.net < 0 ? 'Net Dena Hai (To Pay)' : 'All Settled (0)');
+
+      main.innerHTML =
+        /* Approx Combined Total Hero */
+        '<section class="hero-card">' +
+          '<div class="hero-top">' +
+            '<span class="hero-label">Approx. Combined Total</span>' +
+            '<div class="segmented" role="tablist" aria-label="Combined currency">' +
+              CURRENCIES.map(c =>
+                '<button type="button" class="seg-btn ' + (combined.currency === c ? 'active' : '') + '" data-comb-curr="' + c + '">' + CURR_META[c].label + '</button>'
+              ).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-net-row">' +
+            '<div class="hero-net-value num ' + combNetCls + '">' + formatAmount(combined.net, combined.currency) + '</div>' +
+            '<div class="hero-net-status ' + combNetCls + '">' + combNetText + '</div>' +
+          '</div>' +
+          '<div class="hero-split">' +
+            '<div>' +
+              '<div class="hero-stat-label">Approx. Lena Hai (To Receive)</div>' +
+              '<div class="hero-stat-val num text-green">' + formatAmount(combined.lena, combined.currency) + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="hero-stat-label">Approx. Dena Hai (To Pay)</div>' +
+              '<div class="hero-stat-val num text-red">' + formatAmount(combined.dena, combined.currency) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-rates-bar">' +
+            '<span class="num">1 USD = ' + db.settings.rates.CDF.toLocaleString() + ' CDF · 1 USD = ' + db.settings.rates.INR + ' INR</span>' +
+            '<button type="button" class="text-link-btn" id="btn-home-edit-rates">Edit Rates</button>' +
+          '</div>' +
+        '</section>' +
+
+        /* 3 Separate Currency Cards */
+        '<section class="currency-grid" aria-label="Currency summaries">' +
+          CURRENCIES.map(c => {
+            const t = totals[c];
+            return '<button type="button" class="curr-card" data-jump-curr="' + c + '">' +
+              '<div class="curr-card-head">' +
+                '<span class="curr-name">' + CURR_META[c].label + '</span>' +
+                '<div style="text-align:right">' +
+                  '<div class="curr-net num ' + statusClass(t.net) + '">' + formatAmount(t.net, c) + '</div>' +
+                  '<div class="' + statusClass(t.net) + '" style="font-size:11px;font-weight:600">' + (t.net === 0 ? 'Settled' : 'Net ' + statusLabel(t.net)) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="curr-card-rows">' +
+                '<div>' +
+                  '<div class="curr-metric-label">Lena Hai</div>' +
+                  '<div class="curr-metric-val num text-green">' + formatAmount(t.lena, c) + '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="curr-metric-label">Dena Hai</div>' +
+                  '<div class="curr-metric-val num text-red">' + formatAmount(t.dena, c) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</button>';
+          }).join('') +
+        '</section>' +
+
+        /* Active Parties or First-Time Empty State */
+        (db.parties.length === 0
+          ? '<div class="empty-state" style="margin-top:20px">' +
+              '<div style="color:var(--accent-text)">' + ICONS.users + '</div>' +
+              '<h2 class="empty-title">Your Multi-Currency Khata is Ready</h2>' +
+              '<p class="empty-sub">Add a customer, supplier, staff member, or friend to start tracking Lena Hai and Dena Hai across USD, CDF, and INR.</p>' +
+              '<div class="btn-row" style="justify-content:center">' +
+                '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' Add First Party</button>' +
+                '<button type="button" class="btn btn-secondary" id="btn-load-demo">Load Sample Data</button>' +
+              '</div>' +
+            '</div>'
+          : '<div class="section-header">' +
+              '<h2 class="section-title">Active Balances (' + activeParties.length + ')</h2>' +
+              '<div style="display:flex;gap:4px">' +
+                '<button type="button" class="text-link-btn" id="btn-home-add-party">+ Party</button>' +
+                '<button type="button" class="text-link-btn" data-nav="parties">View All</button>' +
+              '</div>' +
+            '</div>' +
+            (activeParties.length === 0
+              ? '<div class="empty-state"><p class="empty-sub" style="margin-bottom:12px">All ' + db.parties.length + ' parties are currently settled (0).</p><button type="button" class="btn btn-primary btn-sm" id="btn-home-quick-entry">Add New Entry</button></div>'
+              : '<div class="party-grid">' + activeParties.map(p => renderPartyCardHtml(p, partyBalMap[p.id])).join('') + '</div>'
+            )
+        );
+    }
+
+    function renderParties(main) {
+      const { partyBalMap } = getDashboardTotals();
+      let cAll = db.parties.length, cLena = 0, cDena = 0, cSettled = 0;
+      db.parties.forEach(p => {
+        const b = partyBalMap[p.id];
+        if (b.USD > 0 || b.CDF > 0 || b.INR > 0) cLena++;
+        if (b.USD < 0 || b.CDF < 0 || b.INR < 0) cDena++;
+        if (b.USD === 0 && b.CDF === 0 && b.INR === 0) cSettled++;
+      });
+
+      const list = getFilteredParties(partyBalMap);
+
+      main.innerHTML =
+        '<div class="toolbar">' +
+          '<div class="search-row">' +
+            '<div class="search-wrap">' +
+              '<span class="search-icon">' + ICONS.search + '</span>' +
+              '<input class="input with-icon" id="party-search-input" type="search" placeholder="Search party name, phone, category..." value="' + escapeHtml(ui.partySearch) + '" />' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" id="btn-add-party-top">' + ICONS.plus + ' Party</button>' +
+          '</div>' +
+          '<div class="filter-scroll" role="tablist" aria-label="Filter parties">' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'all' ? 'active' : '') + '" data-pfilter="all">All (' + cAll + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'lena' ? 'active' : '') + '" data-pfilter="lena">Lena Hai (' + cLena + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'dena' ? 'active' : '') + '" data-pfilter="dena">Dena Hai (' + cDena + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'settled' ? 'active' : '') + '" data-pfilter="settled">Settled 0 (' + cSettled + ')</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="party-list-container">' + renderPartyListBody(list, partyBalMap) + '</div>';
+    }
+
+    function renderPartyListBody(list, partyBalMap) {
+      if (list.length === 0) {
+        return '<div class="empty-state">' +
+          '<h2 class="empty-title">' + (db.parties.length === 0 ? 'No parties added yet' : 'No matching parties') + '</h2>' +
+          '<p class="empty-sub">' + (db.parties.length === 0 ? 'Tap "+ Party" to create your first Khata account.' : 'Try changing your search or filter tab.') + '</p>' +
+          (db.parties.length === 0 ? '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' Add Party</button>' : '') +
+        '</div>';
+      }
+      return '<div class="party-grid">' + list.map(p => renderPartyCardHtml(p, partyBalMap[p.id])).join('') + '</div>';
+    }
+
+    function renderPartyDetail(main) {
+      const party = db.parties.find(p => p.id === ui.activePartyId);
+      if (!party) {
+        ui.activePartyId = null;
+        render();
+        return;
+      }
+
+      const bal = getPartyBalances(party.id);
+      const allTxs = getPartyTransactionsWithRunning(party.id);
+      const txs = ui.partyTxCurrFilter === 'ALL'
+        ? allTxs
+        : allTxs.filter(t => t.currency === ui.partyTxCurrFilter);
+      const waHref = buildWhatsAppHref(party);
+      const telHref = party.phone ? ('tel:' + party.phone.replace(/[^\d+]/g, '')) : '';
+
+      main.innerHTML =
+        '<section class="party-header-card">' +
+          '<div class="party-detail-balances">' +
+            CURRENCIES.map(c =>
+              '<div class="mini-bal-box">' +
+                '<div class="mini-bal-curr">' + CURR_META[c].label + '</div>' +
+                '<div class="mini-bal-val num ' + statusClass(bal[c]) + '">' + formatAmount(bal[c], c) + '</div>' +
+                '<div class="mini-bal-sub ' + statusClass(bal[c]) + '">' + statusLabel(bal[c]) + '</div>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          '<div class="quick-actions-strip">' +
+            '<a class="quick-action-btn" href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer">' + ICONS.whatsapp + ' WhatsApp</a>' +
+            '<button type="button" class="quick-action-btn" id="btn-copy-hisab">' + ICONS.copy + ' Copy Hisab</button>' +
+            (telHref ? '<a class="quick-action-btn" href="' + escapeHtml(telHref) + '">' + ICONS.phone + ' Call</a>' : '') +
+            '<button type="button" class="quick-action-btn" id="btn-print-party">' + ICONS.print + ' Print PDF</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="section-header" style="margin-top:10px">' +
+          '<h2 class="section-title">Entries (' + txs.length + ')</h2>' +
+          '<div class="segmented" role="tablist" aria-label="Filter party transactions by currency">' +
+            ['ALL', ...CURRENCIES].map(c =>
+              '<button type="button" class="seg-btn ' + (ui.partyTxCurrFilter === c ? 'active' : '') + '" data-ptx-curr="' + c + '">' + (c === 'ALL' ? 'All' : c) + '</button>'
+            ).join('') +
+          '</div>' +
+        '</div>' +
+
+        (txs.length === 0
+          ? '<div class="empty-state">' +
+              '<h2 class="empty-title">No transactions yet</h2>' +
+              '<p class="empty-sub">Tap <strong>Maine Diya (-)</strong> or <strong>Mujhe Mila (+)</strong> below to record your first entry with ' + escapeHtml(party.name) + '.</p>' +
+            '</div>'
+          : '<div class="tx-list">' +
+              txs.map(t => {
+                const isDiya = t.type === 'diya';
+                return '<div class="tx-row">' +
+                  '<div class="tx-main">' +
+                    '<div class="tx-top-line">' +
+                      '<span class="tx-title ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? 'Maine Diya (-)' : 'Mujhe Mila (+)') + '</span>' +
+                      '<span class="text-muted" style="font-size:12px">· ' + t.currency + '</span>' +
+                    '</div>' +
+                    (t.note ? '<div class="tx-note">' + escapeHtml(t.note) + '</div>' : '') +
+                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(t.date)) + '</div>' +
+                  '</div>' +
+                  '<div class="tx-right">' +
+                    '<div class="tx-amount-col">' +
+                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(t.amount, t.currency) + '</div>' +
+                      '<div class="tx-running num">Bal: ' + formatAmount(t.runningBalance, t.currency) + ' ' + statusLabel(t.runningBalance) + '</div>' +
+                    '</div>' +
+                    '<div class="tx-row-actions">' +
+                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(t.id) + '" aria-label="Edit Entry">' + ICONS.edit + '</button>' +
+                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(t.id) + '" aria-label="Delete Entry">' + ICONS.trash + '</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+        ) +
+        '<div style="height:82px"></div>';
+    }
+
+    function renderHistory(main) {
+      const txs = getFilteredGlobalTransactions();
+      const partyMap = {};
+      db.parties.forEach(p => { partyMap[p.id] = p; });
+
+      // Calculate filtered totals per currency
+      const sumByCurr = {
+        USD: { diya: 0, mila: 0 },
+        CDF: { diya: 0, mila: 0 },
+        INR: { diya: 0, mila: 0 }
+      };
+      txs.forEach(t => {
+        const c = toCents(t.amount);
+        if (t.type === 'diya') sumByCurr[t.currency].diya += c;
+        else sumByCurr[t.currency].mila += c;
+      });
+      const shownCurrs = ui.histCurrency === 'ALL' ? CURRENCIES : [ui.histCurrency];
+
+      const hasFilters = ui.histSearch || ui.histCurrency !== 'ALL' || ui.histType !== 'ALL' || ui.histFrom || ui.histTo;
+
+      main.innerHTML =
+        /* Printable Statement Card */
+        '<section class="card" style="margin-bottom:14px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+            '<div>' +
+              '<div style="font-size:15px;font-weight:700">Printable / PDF Statement</div>' +
+              '<div class="text-muted" style="font-size:12px">Generate a clean A4 summary for any party or overall Khata</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:220px">' +
+              '<select class="select" id="report-scope-select" style="max-width:230px;min-height:40px">' +
+                '<option value="OVERALL" ' + (ui.reportScope === 'OVERALL' ? 'selected' : '') + '>Overall Summary (All Parties)</option>' +
+                db.parties.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p =>
+                  '<option value="' + escapeHtml(p.id) + '" ' + (ui.reportScope === p.id ? 'selected' : '') + '>' + escapeHtml(p.name) + '</option>'
+                ).join('') +
+              '</select>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-print-report" style="min-height:40px">' + ICONS.print + ' Print / PDF</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        /* Filters */
+        '<section class="card reports-filters">' +
+          '<div class="search-wrap">' +
+            '<span class="search-icon">' + ICONS.search + '</span>' +
+            '<input class="input with-icon" id="hist-search-input" type="search" placeholder="Search party name or note..." value="' + escapeHtml(ui.histSearch) + '" />' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">' +
+            '<div class="filter-scroll">' +
+              ['ALL', ...CURRENCIES].map(c =>
+                '<button type="button" class="filter-btn ' + (ui.histCurrency === c ? 'active' : '') + '" data-hcurr="' + c + '">' + (c === 'ALL' ? 'All Currencies' : CURR_META[c].label) + '</button>'
+              ).join('') +
+            '</div>' +
+            '<div class="filter-scroll">' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'ALL' ? 'active' : '') + '" data-htype="ALL">All Types</button>' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'diya' ? 'active' : '') + '" data-htype="diya">Diya (-)</button>' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'mila' ? 'active' : '') + '" data-htype="mila">Mila (+)</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="date-range-row">' +
+            '<div><label class="form-label" for="hist-from" style="font-size:12px">From Date</label><input class="input" id="hist-from" type="date" value="' + escapeHtml(ui.histFrom) + '" /></div>' +
+            '<div><label class="form-label" for="hist-to" style="font-size:12px">To Date</label><input class="input" id="hist-to" type="date" value="' + escapeHtml(ui.histTo) + '" /></div>' +
+          '</div>' +
+          (hasFilters ? '<div><button type="button" class="text-link-btn" id="btn-clear-hist-filters">Clear All Filters</button></div>' : '') +
+        '</section>' +
+
+        /* Filtered Summary & Transactions Container */
+        '<div id="hist-results-container">' + renderHistoryResultsBody(txs, partyMap) + '</div>';
+    }
+
+    function renderHistoryResultsBody(txs, partyMap) {
+      const sumByCurr = {
+        USD: { diya: 0, mila: 0 },
+        CDF: { diya: 0, mila: 0 },
+        INR: { diya: 0, mila: 0 }
+      };
+      txs.forEach(t => {
+        const c = toCents(t.amount);
+        if (t.type === 'diya') sumByCurr[t.currency].diya += c;
+        else sumByCurr[t.currency].mila += c;
+      });
+      const shownCurrs = ui.histCurrency === 'ALL' ? CURRENCIES : [ui.histCurrency];
+
+      return '<div class="summary-strip">' +
+          shownCurrs.map(c => {
+            const d = fromCents(sumByCurr[c].diya);
+            const m = fromCents(sumByCurr[c].mila);
+            return '<div class="summary-box">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + CURR_META[c].label + ' (Filtered)</div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span class="text-secondary">Diya (-)</span><strong class="num text-red">' + formatAmount(d, c) + '</strong></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:13px"><span class="text-secondary">Mila (+)</span><strong class="num text-green">' + formatAmount(m, c) + '</strong></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+
+        '<div class="section-header" style="margin-top:8px">' +
+          '<h2 class="section-title">All Transactions (' + txs.length + ')</h2>' +
+        '</div>' +
+
+        (txs.length === 0
+          ? '<div class="empty-state"><h2 class="empty-title">No transactions found</h2><p class="empty-sub">Adjust your filters or tap "+ Add Entry" to record a transaction.</p></div>'
+          : '<div class="tx-list">' +
+              txs.map(t => {
+                const p = partyMap[t.partyId];
+                const isDiya = t.type === 'diya';
+                return '<div class="tx-row">' +
+                  '<div class="tx-main">' +
+                    '<div class="tx-top-line">' +
+                      '<button type="button" class="tx-title" style="text-align:left" data-open-party="' + escapeHtml(t.partyId) + '">' + escapeHtml(p ? p.name : 'Unknown Party') + '</button>' +
+                      '<span class="text-muted" style="font-size:12px">· ' + (isDiya ? 'Diya (-)' : 'Mila (+)') + ' · ' + t.currency + '</span>' +
+                    '</div>' +
+                    (t.note ? '<div class="tx-note">' + escapeHtml(t.note) + '</div>' : '') +
+                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(t.date)) + '</div>' +
+                  '</div>' +
+                  '<div class="tx-right">' +
+                    '<div class="tx-amount-col">' +
+                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(t.amount, t.currency) + '</div>' +
+                    '</div>' +
+                    '<div class="tx-row-actions">' +
+                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(t.id) + '" aria-label="Edit Entry">' + ICONS.edit + '</button>' +
+                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(t.id) + '" aria-label="Delete Entry">' + ICONS.trash + '</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+        );
+    }
+
+    function renderSettings(main) {
+      const isDark = db.settings.theme === 'dark';
+      const pinOn = db.settings.pinEnabled;
+
+      main.innerHTML =
+        '<div class="settings-grid">' +
+          /* Exchange Rates */
+          '<section class="setting-card">' +
+            '<h3>Currency Exchange Rates</h3>' +
+            '<p class="setting-desc">Set rates used for the Approx. Combined Total card on the Dashboard.</p>' +
+            '<form id="settings-rates-form">' +
+              '<div class="form-row-2">' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="sr-cdf">1 USD = CDF (FC)</label>' +
+                  '<input class="input num" id="sr-cdf" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.CDF) + '" />' +
+                '</div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="sr-inr">1 USD = INR (₹)</label>' +
+                  '<input class="input num" id="sr-inr" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.INR) + '" />' +
+                '</div>' +
+              '</div>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save Exchange Rates</button>' +
+            '</form>' +
+          '</section>' +
+
+          /* Appearance & Security */
+          '<section class="setting-card">' +
+            '<h3>Appearance & Security</h3>' +
+            '<p class="setting-desc">Switch Light/Dark theme or protect your Khata with an offline 4-digit PIN.</p>' +
+            '<div class="switch-row" style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px">' +
+              '<div><div style="font-weight:600;font-size:14px">Dark Mode</div><div class="text-muted" style="font-size:12px">Easier on eyes in low light</div></div>' +
+              '<button type="button" class="toggle-switch ' + (isDark ? 'on' : '') + '" id="set-theme-switch" role="switch" aria-checked="' + isDark + '" aria-label="Dark Mode"><span class="toggle-knob"></span></button>' +
+            '</div>' +
+            '<div class="switch-row">' +
+              '<div><div style="font-weight:600;font-size:14px">4-Digit PIN Lock</div><div class="text-muted" style="font-size:12px">' + (pinOn ? 'Enabled · App asks for PIN on open' : 'Disabled · Anyone with phone can open') + '</div></div>' +
+              '<button type="button" class="toggle-switch ' + (pinOn ? 'on' : '') + '" id="set-pin-switch" role="switch" aria-checked="' + pinOn + '" aria-label="4-Digit PIN Lock"><span class="toggle-knob"></span></button>' +
+            '</div>' +
+            (pinOn
+              ? '<div class="btn-row" style="margin-top:12px">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-change-pin">Change PIN</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-settings-lock-now">' + ICONS.lock + ' Lock Now</button>' +
+                '</div>'
+              : ''
+            ) +
+          '</section>' +
+
+          /* Backup & Restore (APK-Safe) */
+          '<section class="setting-card" style="grid-column:1 / -1">' +
+            '<h3>Backup, Restore & Export (APK-Safe)</h3>' +
+            '<p class="setting-desc">All data is stored offline on this device (' + db.parties.length + ' parties, ' + db.transactions.length + ' entries). Export files or use Copy/Paste Backup if Android WebView blocks downloads.</p>' +
+
+            '<div class="btn-row" style="margin-bottom:16px">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-export-json">' + ICONS.download + ' Export JSON File</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-import-json-trigger">' + ICONS.upload + ' Import JSON File</button>' +
+              '<input type="file" id="input-import-json" accept=".json,application/json" style="display:none" />' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">' + ICONS.download + ' Export CSV (Excel)</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-csv">' + ICONS.copy + ' Copy CSV Text</button>' +
+            '</div>' +
+
+            '<div style="padding-top:14px;border-top:1px solid var(--border)">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+                '<label class="form-label" for="backup-json-box" style="margin:0">Copy / Paste JSON Backup (WebView Fallback)</label>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json-backup">' + ICONS.copy + ' Copy Full JSON</button>' +
+              '</div>' +
+              '<textarea class="textarea" id="backup-json-box" placeholder="Paste your saved HisabKhata JSON backup here to restore..."></textarea>' +
+              '<div class="btn-row" style="margin-top:8px">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btn-paste-restore-json">Restore From Pasted JSON</button>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          /* Danger Zone */
+          '<section class="setting-card" style="grid-column:1 / -1">' +
+            '<h3>Reset All Data</h3>' +
+            '<p class="setting-desc">Permanently erase all parties, transactions, and custom rates from this device. Export a backup first.</p>' +
+            '<button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all">' + ICONS.trash + ' Reset All Data</button>' +
+          '</section>' +
+        '</div>';
+    }
+
+    /* ============================================================
+       MAIN RENDER & EVENT BINDING
+    ============================================================ */
+    function render() {
+      applyTheme();
+      renderTopBar();
+      renderBottomNavAndFab();
+
+      const main = document.getElementById('main-content');
+      if (ui.activePartyId) {
+        renderPartyDetail(main);
+      } else if (ui.tab === 'home') {
+        renderHome(main);
+      } else if (ui.tab === 'parties') {
+        renderParties(main);
+      } else if (ui.tab === 'history') {
+        renderHistory(main);
+      } else if (ui.tab === 'settings') {
+        renderSettings(main);
+      }
+
+      bindViewEvents();
+    }
+
+    function handleJsonRestoreText(rawText) {
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch (e) {
+        showToast('Invalid JSON format. Check your backup text.');
+        return;
+      }
+      if (!parsed || !Array.isArray(parsed.parties) || !Array.isArray(parsed.transactions)) {
+        showToast('Backup is missing parties or transactions data.');
+        return;
+      }
+      const clean = sanitizeImportData(parsed);
+      openConfirmModal({
+        title: 'Restore Backup?',
+        message: 'This will replace your current Khata with ' + clean.parties.length + ' parties and ' + clean.transactions.length + ' transactions from the backup.',
+        confirmText: 'Restore Now',
+        danger: false,
+        onConfirm: function () {
+          db = clean;
+          ui.activePartyId = null;
+          ui.unlocked = true;
+          saveData();
+          showToast('Backup restored (' + db.parties.length + ' parties)');
+          render();
+        }
+      });
+    }
+
+    function bindViewEvents() {
+      // Topbar
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      if (themeBtn) themeBtn.onclick = toggleTheme;
+
+      const backBtn = document.getElementById('btn-back-party');
+      if (backBtn) {
+        backBtn.onclick = function () {
+          ui.activePartyId = null;
+          ui.partyTxCurrFilter = 'ALL';
+          render();
+        };
+      }
+
+      const editActiveParty = document.getElementById('btn-edit-active-party');
+      if (editActiveParty) {
+        editActiveParty.onclick = function () {
+          const p = db.parties.find(x => x.id === ui.activePartyId);
+          if (p) openPartyModal(p);
+        };
+      }
+
+      const lockNowBtn = document.getElementById('btn-lock-now');
+      if (lockNowBtn) {
+        lockNowBtn.onclick = function () {
+          ui.unlocked = false;
+          openPinScreen('unlock');
+        };
+      }
+
+      // Nav tabs (desktop + mobile)
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.onclick = function () {
+          ui.tab = el.getAttribute('data-nav');
+          ui.activePartyId = null;
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        };
+      });
+
+      // FAB & Party CTAs
+      const fab = document.getElementById('btn-fab-add');
+      if (fab) fab.onclick = function () { openTransactionModal({}); };
+
+      const btnDiya = document.getElementById('btn-party-diya');
+      if (btnDiya) btnDiya.onclick = function () { openTransactionModal({ partyId: ui.activePartyId, type: 'diya' }); };
+
+      const btnMila = document.getElementById('btn-party-mila');
+      if (btnMila) btnMila.onclick = function () { openTransactionModal({ partyId: ui.activePartyId, type: 'mila' }); };
+
+      // Home bindings
+      document.querySelectorAll('[data-comb-curr]').forEach(btn => {
+        btn.onclick = function () {
+          db.settings.combinedCurrency = btn.getAttribute('data-comb-curr');
+          saveData();
+          render();
+        };
+      });
+
+      const editRatesBtn = document.getElementById('btn-home-edit-rates');
+      if (editRatesBtn) editRatesBtn.onclick = openRatesModal;
+
+      document.querySelectorAll('[data-jump-curr]').forEach(card => {
+        card.onclick = function () {
+          ui.histCurrency = card.getAttribute('data-jump-curr');
+          ui.tab = 'history';
+          ui.activePartyId = null;
+          render();
+        };
+      });
+
+      const emptyAddParty = document.getElementById('btn-empty-add-party');
+      if (emptyAddParty) emptyAddParty.onclick = function () { openPartyModal(null); };
+
+      const loadDemoBtn = document.getElementById('btn-load-demo');
+      if (loadDemoBtn) loadDemoBtn.onclick = loadSampleData;
+
+      const homeAddParty = document.getElementById('btn-home-add-party');
+      if (homeAddParty) homeAddParty.onclick = function () { openPartyModal(null); };
+
+      const homeQuickEntry = document.getElementById('btn-home-quick-entry');
+      if (homeQuickEntry) homeQuickEntry.onclick = function () { openTransactionModal({}); };
+
+      // Open party cards
+      document.querySelectorAll('[data-open-party]').forEach(el => {
+        el.onclick = function () {
+          ui.activePartyId = el.getAttribute('data-open-party');
+          ui.partyTxCurrFilter = 'ALL';
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        };
+      });
+
+      // Parties tab bindings
+      const partySearch = document.getElementById('party-search-input');
+      if (partySearch) {
+        partySearch.oninput = function (e) {
+          ui.partySearch = e.target.value;
+          const container = document.getElementById('party-list-container');
+          if (container) {
+            const { partyBalMap } = getDashboardTotals();
+            container.innerHTML = renderPartyListBody(getFilteredParties(partyBalMap), partyBalMap);
+            bindDynamicListButtons();
+          }
+        };
+      }
+
+      const addPartyTop = document.getElementById('btn-add-party-top');
+      if (addPartyTop) addPartyTop.onclick = function () { openPartyModal(null); };
+
+      document.querySelectorAll('[data-pfilter]').forEach(btn => {
+        btn.onclick = function () {
+          ui.partyFilter = btn.getAttribute('data-pfilter');
+          render();
+        };
+      });
+
+      // Party Detail bindings
+      const copyHisabBtn = document.getElementById('btn-copy-hisab');
+      if (copyHisabBtn) {
+        copyHisabBtn.onclick = function () {
+          const p = db.parties.find(x => x.id === ui.activePartyId);
+          if (p) copyTextOfflineSafe(buildPartyHisabText(p), 'Hisab summary copied!');
+        };
+      }
+
+      const printPartyBtn = document.getElementById('btn-print-party');
+      if (printPartyBtn) {
+        printPartyBtn.onclick = function () { printStatement(ui.activePartyId); };
+      }
+
+      document.querySelectorAll('[data-ptx-curr]').forEach(btn => {
+        btn.onclick = function () {
+          ui.partyTxCurrFilter = btn.getAttribute('data-ptx-curr');
+          render();
+        };
+      });
+
+      // Edit / Delete individual transactions
+      document.querySelectorAll('[data-edit-tx]').forEach(btn => {
+        btn.onclick = function () {
+          const tx = db.transactions.find(x => x.id === btn.getAttribute('data-edit-tx'));
+          if (tx) openTransactionModal({ tx });
+        };
+      });
+
+      document.querySelectorAll('[data-del-tx]').forEach(btn => {
+        btn.onclick = function () {
+          const tx = db.transactions.find(x => x.id === btn.getAttribute('data-del-tx'));
+          if (!tx) return;
+          openConfirmModal({
+            title: 'Delete Entry?',
+            message: 'Permanently delete ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
+            confirmText: 'Delete',
+            danger: true,
+            onConfirm: function () {
+              db.transactions = db.transactions.filter(x => x.id !== tx.id);
+              saveData();
+              showToast('Entry deleted');
+              render();
+            }
+          });
+        };
+      });
+
+      // History / Reports tab bindings
+      const repScope = document.getElementById('report-scope-select');
+      if (repScope) repScope.onchange = function (e) { ui.reportScope = e.target.value; };
+
+      const printRepBtn = document.getElementById('btn-print-report');
+      if (printRepBtn) printRepBtn.onclick = function () { printStatement(ui.reportScope); };
+
+      const histSearch = document.getElementById('hist-search-input');
+      if (histSearch) {
+        histSearch.oninput = function (e) {
+          ui.histSearch = e.target.value;
+          const container = document.getElementById('hist-results-container');
+          if (container) {
+            const partyMap = {};
+            db.parties.forEach(p => { partyMap[p.id] = p; });
+            container.innerHTML = renderHistoryResultsBody(getFilteredGlobalTransactions(), partyMap);
+            bindDynamicListButtons();
+          }
+        };
+      }
+
+      document.querySelectorAll('[data-hcurr]').forEach(btn => {
+        btn.onclick = function () { ui.histCurrency = btn.getAttribute('data-hcurr'); render(); };
+      });
+
+      document.querySelectorAll('[data-htype]').forEach(btn => {
+        btn.onclick = function () { ui.histType = btn.getAttribute('data-htype'); render(); };
+      });
+
+      const histFrom = document.getElementById('hist-from');
+      if (histFrom) histFrom.onchange = function (e) { ui.histFrom = e.target.value; render(); };
+
+      const histTo = document.getElementById('hist-to');
+      if (histTo) histTo.onchange = function (e) { ui.histTo = e.target.value; render(); };
+
+      const clearHist = document.getElementById('btn-clear-hist-filters');
+      if (clearHist) {
+        clearHist.onclick = function () {
+          ui.histSearch = '';
+          ui.histCurrency = 'ALL';
+          ui.histType = 'ALL';
+          ui.histFrom = '';
+          ui.histTo = '';
+          render();
+        };
+      }
+
+      // Settings tab bindings
+      const ratesForm = document.getElementById('settings-rates-form');
+      if (ratesForm) {
+        ratesForm.onsubmit = function (e) {
+          e.preventDefault();
+          const cdf = parseFloat(document.getElementById('sr-cdf').value);
+          const inr = parseFloat(document.getElementById('sr-inr').value);
+          if (!(cdf > 0) || !(inr > 0)) {
+            showToast('Rates must be greater than 0');
+            return;
+          }
+          db.settings.rates.CDF = cdf;
+          db.settings.rates.INR = inr;
+          saveData();
+          showToast('Exchange rates saved');
+          render();
+        };
+      }
+
+      const setThemeSw = document.getElementById('set-theme-switch');
+      if (setThemeSw) setThemeSw.onclick = toggleTheme;
+
+      const setPinSw = document.getElementById('set-pin-switch');
+      if (setPinSw) {
+        setPinSw.onclick = function () {
+          if (db.settings.pinEnabled) {
+            openPinScreen('verify_disable', function () {
+              db.settings.pinEnabled = false;
+              db.settings.pinHash = '';
+              saveData();
+              showToast('PIN lock disabled');
+              render();
+            });
+          } else {
+            openPinScreen('set1');
+          }
+        };
+      }
+
+      const changePinBtn = document.getElementById('btn-change-pin');
+      if (changePinBtn) {
+        changePinBtn.onclick = function () {
+          openPinScreen('verify_disable', function () {
+            openPinScreen('set1');
+          });
+        };
+      }
+
+      const setLockNow = document.getElementById('btn-settings-lock-now');
+      if (setLockNow) {
+        setLockNow.onclick = function () {
+          ui.unlocked = false;
+          openPinScreen('unlock');
+        };
+      }
+
+      const expJsonBtn = document.getElementById('btn-export-json');
+      if (expJsonBtn) {
+        expJsonBtn.onclick = function () {
+          const fname = 'hisabkhata-backup-' + formatDateOnly(nowLocalInput()) + '.json';
+          triggerDownload(fname, JSON.stringify(db, null, 2), 'application/json');
+        };
+      }
+
+      const impTrigger = document.getElementById('btn-import-json-trigger');
+      const impInput = document.getElementById('input-import-json');
+      if (impTrigger && impInput) {
+        impTrigger.onclick = function () { impInput.click(); };
+        impInput.onchange = function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () { handleJsonRestoreText(String(reader.result || '')); };
+          reader.onerror = function () { showToast('Failed to read selected file.'); };
+          reader.readAsText(file);
+          impInput.value = '';
+        };
+      }
+
+      const expCsvBtn = document.getElementById('btn-export-csv');
+      if (expCsvBtn) {
+        expCsvBtn.onclick = function () {
+          const fname = 'hisabkhata-transactions-' + formatDateOnly(nowLocalInput()) + '.csv';
+          triggerDownload(fname, buildCsvContent(), 'text/csv;charset=utf-8');
+        };
+      }
+
+      const copyCsvBtn = document.getElementById('btn-copy-csv');
+      if (copyCsvBtn) {
+        copyCsvBtn.onclick = function () {
+          copyTextOfflineSafe(buildCsvContent(), 'CSV copied! Paste into Excel or Notes.');
+        };
+      }
+
+      const copyJsonBtn = document.getElementById('btn-copy-json-backup');
+      if (copyJsonBtn) {
+        copyJsonBtn.onclick = function () {
+          const text = JSON.stringify(db);
+          const box = document.getElementById('backup-json-box');
+          if (box) box.value = text;
+          copyTextOfflineSafe(text, 'Full JSON backup copied!');
+        };
+      }
+
+      const pasteRestoreBtn = document.getElementById('btn-paste-restore-json');
+      if (pasteRestoreBtn) {
+        pasteRestoreBtn.onclick = function () {
+          const box = document.getElementById('backup-json-box');
+          const txt = box ? box.value.trim() : '';
+          if (!txt) {
+            showToast('Please paste your JSON backup into the text box first.');
+            return;
+          }
+          handleJsonRestoreText(txt);
+        };
+      }
+
+      const resetAllBtn = document.getElementById('btn-reset-all');
+      if (resetAllBtn) {
+        resetAllBtn.onclick = function () {
+          openConfirmModal({
+            title: 'Reset All Data? (Step 1 of 2)',
+            message: 'This will erase all ' + db.parties.length + ' parties and ' + db.transactions.length + ' transactions stored on this device.',
+            confirmText: 'Continue',
+            danger: true,
+            doubleConfirm: true,
+            secondTitle: 'Final Warning (Step 2 of 2)',
+            secondMessage: 'Are you 100% sure? Unless you exported a JSON backup, this data cannot be recovered.',
+            secondConfirmText: 'Erase Everything',
+            onConfirm: function () {
+              const keepTheme = db.settings.theme;
+              db = defaultData();
+              db.settings.theme = keepTheme;
+              ui.activePartyId = null;
+              ui.tab = 'home';
+              ui.unlocked = true;
+              saveData();
+              showToast('All data has been reset');
+              render();
+            }
+          });
+        };
+      }
+    }
+
+    function bindDynamicListButtons() {
+      document.querySelectorAll('[data-open-party]').forEach(el => {
+        el.onclick = function () {
+          ui.activePartyId = el.getAttribute('data-open-party');
+          ui.partyTxCurrFilter = 'ALL';
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        };
+      });
+      document.querySelectorAll('[data-edit-tx]').forEach(btn => {
+        btn.onclick = function () {
+          const tx = db.transactions.find(x => x.id === btn.getAttribute('data-edit-tx'));
+          if (tx) openTransactionModal({ tx });
+        };
+      });
+      document.querySelectorAll('[data-del-tx]').forEach(btn => {
+        btn.onclick = function () {
+          const tx = db.transactions.find(x => x.id === btn.getAttribute('data-del-tx'));
+          if (!tx) return;
+          openConfirmModal({
+            title: 'Delete Entry?',
+            message: 'Permanently delete ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
+            confirmText: 'Delete',
+            danger: true,
+            onConfirm: function () {
+              db.transactions = db.transactions.filter(x => x.id !== tx.id);
+              saveData();
+              showToast('Entry deleted');
+              render();
+            }
+          });
+        };
+      });
+      const emptyAdd = document.getElementById('btn-empty-add-party');
+      if (emptyAdd) emptyAdd.onclick = function () { openPartyModal(null); };
+    }
+
+    // Hardware keyboard support when PIN overlay is open
+    document.addEventListener('keydown', function (e) {
+      const overlay = document.getElementById('pin-overlay');
+      if (!overlay || !overlay.classList.contains('visible')) return;
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        handlePinKey(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handlePinKey('BACK');
+      } else if (e.key === 'Escape' && pinSession.mode !== 'unlock') {
+        e.preventDefault();
+        handlePinKey('CANCEL');
+      }
+    });
+
+    /* ============================================================
+       INITIALIZE APP
+    ============================================================ */
+    applyTheme();
+    render();
+    if (db.settings.pinEnabled && !ui.unlocked) {
+      openPinScreen('unlock');
+    }
+  })();
+  </script>
+</body>
+</html>
