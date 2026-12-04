@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1D4ED8" id="meta-theme-color" />
-  <title>HisabKhata — Multi-Currency Ledger</title>
-  <meta name="description" content="100% offline-ready multi-currency Khata and ledger app to track Lena Hai (To Receive) and Dena Hai (To Pay) across USD, CDF, and INR." />
-  <meta property="og:title" content="HisabKhata — Multi-Currency Ledger" />
-  <meta property="og:description" content="100% offline-ready multi-currency Khata and ledger app to track Lena Hai (To Receive) and Dena Hai (To Pay) across USD, CDF, and INR." />
+  <title>Syed CashBooks — Multi-Currency Ledger</title>
+  <meta name="description" content="Syed CashBooks — 100% offline-ready multi-currency ledger app (USD, CDF, INR). Powered by Syed Shahan Hussain." />
+  <meta property="og:title" content="Syed CashBooks — Multi-Currency Ledger" />
+  <meta property="og:description" content="Syed CashBooks — 100% offline-ready multi-currency ledger app (USD, CDF, INR). Powered by Syed Shahan Hussain." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -1536,6 +1536,37 @@
       .print-green { color: #047857; font-weight: 700; }
       .print-red { color: #B91C1C; font-weight: 700; }
     }
+
+    /* Language Toggle & Footer Attribution */
+    .lang-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .lang-btn:hover { background: var(--bg-hover); }
+    .lang-btn:active { transform: scale(0.95); }
+
+    .app-footer {
+      text-align: center;
+      padding: 20px 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .app-footer strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -1545,7 +1576,7 @@
     <div class="pin-card">
       <div id="pin-icon" style="display:inline-flex;width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent-text);align-items:center;justify-content:center;margin-bottom:12px;"></div>
       <h1 id="pin-title" style="margin:0;font-size:20px;font-weight:700;">Enter 4-Digit PIN</h1>
-      <p id="pin-subtitle" class="text-muted" style="margin:6px 0 0;font-size:13px;">Unlock HisabKhata</p>
+      <p id="pin-subtitle" class="text-muted" style="margin:6px 0 0;font-size:13px;">Unlock Syed CashBooks</p>
       <div class="pin-dots" id="pin-dots">
         <span class="pin-dot"></span>
         <span class="pin-dot"></span>
@@ -1554,6 +1585,7 @@
       </div>
       <div class="pin-error" id="pin-error"></div>
       <div class="pin-keypad" id="pin-keypad"></div>
+      <p class="text-muted" style="margin:24px 0 0;font-size:12px;">Powered by Syed Shahan Hussain</p>
     </div>
   </div>
 
@@ -1612,8 +1644,451 @@
       close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
       download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
       upload: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
-      backspace: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>'
+      backspace: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>',
+      globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
     };
+
+    /* ============================================================
+       INTERNATIONALIZATION (ENGLISH / FRENCH)
+    ============================================================ */
+    const APP_NAME = 'Syed CashBooks';
+    const POWERED_BY = 'Powered by Syed Shahan Hussain';
+
+    const I18N = {
+      en: {
+        navHome: 'Home',
+        navDashboard: 'Dashboard',
+        navParties: 'Parties',
+        navReports: 'Reports',
+        navSettings: 'Settings',
+        addEntry: 'Add Entry',
+        lenaHai: 'Lena Hai',
+        denaHai: 'Dena Hai',
+        settled: 'Settled',
+        diyaFull: 'Maine Diya (-)',
+        diyaShort: 'Diya (-)',
+        diyaSub: 'You Gave',
+        diyaHint: 'You Gave · Lena Hai +',
+        milaFull: 'Mujhe Mila (+)',
+        milaShort: 'Mila (+)',
+        milaSub: 'You Got',
+        milaHint: 'You Got · Dena Hai +',
+        approxCombined: 'Approx. Combined Total',
+        netLenaFull: 'Net Lena Hai (To Receive)',
+        netDenaFull: 'Net Dena Hai (To Pay)',
+        allSettled0: 'All Settled (0)',
+        approxLena: 'Approx. Lena Hai (To Receive)',
+        approxDena: 'Approx. Dena Hai (To Pay)',
+        netPrefix: 'Net ',
+        editRates: 'Edit Rates',
+        emptyHomeTitle: 'Your Multi-Currency CashBook is Ready',
+        emptyHomeSub: 'Add a customer, supplier, staff member, or friend to start tracking Lena Hai and Dena Hai across USD, CDF, and INR.',
+        addFirstParty: 'Add First Party',
+        loadSample: 'Load Sample Data',
+        activeBalances: 'Active Balances',
+        addPartyShort: '+ Party',
+        viewAll: 'View All',
+        allSettledMsg: 'All {n} parties are currently settled (0).',
+        addNewEntry: 'Add New Entry',
+        searchPartyPh: 'Search party name, phone, category...',
+        partyBtn: 'Party',
+        filterAll: 'All',
+        filterSettled: 'Settled 0',
+        noPartiesYet: 'No parties added yet',
+        noMatchingParties: 'No matching parties',
+        tapAddPartyHint: 'Tap "+ Party" to create your first account.',
+        tryChangeFilter: 'Try changing your search or filter tab.',
+        addParty: 'Add Party',
+        entry1: 'entry',
+        entriesN: 'entries',
+        entriesTitle: 'Entries',
+        whatsapp: 'WhatsApp',
+        copyHisab: 'Copy Hisab',
+        call: 'Call',
+        printPdf: 'Print PDF',
+        noTxYet: 'No transactions yet',
+        partyEmptyHint: 'Tap <strong>Maine Diya (-)</strong> or <strong>Mujhe Mila (+)</strong> below to record your first entry with {name}.',
+        balPrefix: 'Bal: ',
+        printableTitle: 'Printable / PDF Statement',
+        printableSub: 'Generate a clean A4 summary for any party or overall ledger',
+        overallSummary: 'Overall Summary (All Parties)',
+        printPdfSlash: 'Print / PDF',
+        searchHistPh: 'Search party name or note...',
+        allCurrencies: 'All Currencies',
+        allTypes: 'All Types',
+        fromDate: 'From Date',
+        toDate: 'To Date',
+        clearFilters: 'Clear All Filters',
+        filteredTag: '(Filtered)',
+        allTransactions: 'All Transactions',
+        noTxFound: 'No transactions found',
+        adjustFiltersHint: 'Adjust your filters or tap "+ Add Entry" to record a transaction.',
+        unknownParty: 'Unknown Party',
+        ratesTitle: 'Currency Exchange Rates',
+        ratesDesc: 'Set rates used for the Approx. Combined Total card on the Dashboard.',
+        ratesModalDesc: 'Used only for the Approx. Combined Total calculation. Individual currency balances always remain exact.',
+        saveRates: 'Save Exchange Rates',
+        saveRatesShort: 'Save Rates',
+        appearanceTitle: 'Appearance, Language & Security',
+        appearanceDesc: 'Switch language, Light/Dark theme, or protect your CashBook with an offline 4-digit PIN.',
+        languageLabel: 'Language / Langue',
+        languageDesc: 'Switch between English and French',
+        darkMode: 'Dark Mode',
+        darkModeDesc: 'Easier on eyes in low light',
+        pinLock: '4-Digit PIN Lock',
+        pinEnabledDesc: 'Enabled · App asks for PIN on open',
+        pinDisabledDesc: 'Disabled · Anyone with phone can open',
+        changePin: 'Change PIN',
+        lockNow: 'Lock Now',
+        backupTitle: 'Backup, Restore & Export (APK-Safe)',
+        backupDesc: 'All data is stored offline on this device ({p} parties, {t} entries). Export files or use Copy/Paste Backup if Android WebView blocks downloads.',
+        exportJson: 'Export JSON File',
+        importJson: 'Import JSON File',
+        exportCsv: 'Export CSV (Excel)',
+        copyCsv: 'Copy CSV Text',
+        copyPasteLabel: 'Copy / Paste JSON Backup (WebView Fallback)',
+        copyFullJson: 'Copy Full JSON',
+        pasteJsonPh: 'Paste your saved Syed CashBooks JSON backup here to restore...',
+        restorePasted: 'Restore From Pasted JSON',
+        resetTitle: 'Reset All Data',
+        resetDesc: 'Permanently erase all parties, transactions, and custom rates from this device. Export a backup first.',
+        cancel: 'Cancel',
+        confirm: 'Confirm',
+        editParty: 'Edit Party',
+        addNewParty: 'Add New Party',
+        partyNameLabel: 'Party Name *',
+        partyNamePh: 'e.g., Rahul Traders, Jean-Luc',
+        phoneLabel: 'Phone Number (Optional)',
+        phonePh: 'e.g., +243 812 345 678 or +91 98765...',
+        categoryLabel: 'Category',
+        saveChanges: 'Save Changes',
+        deleteParty: 'Delete Party',
+        editEntry: 'Edit Entry',
+        quickEntry: 'Quick Entry',
+        selectPartyLabel: 'Select Party *',
+        newPartyBtn: '+ New Party',
+        noteLabel: 'Note / Details',
+        notePh: 'Cash, Invoice, Transfer...',
+        dateTimeLabel: 'Date & Time',
+        updateEntry: 'Update Entry',
+        saveDiya: 'Save Maine Diya (-)',
+        saveMila: 'Save Mujhe Mila (+)',
+        deleteEntry: 'Delete Entry',
+        deleteBtn: 'Delete',
+        pinEnterTitle: 'Enter 4-Digit PIN',
+        pinUnlockSub: 'Unlock Syed CashBooks',
+        pinCreateTitle: 'Create 4-Digit PIN',
+        pinCreateSub: 'Choose a PIN to protect your CashBook',
+        pinConfirmTitle: 'Confirm 4-Digit PIN',
+        pinConfirmSub: 'Re-enter your new PIN',
+        pinVerifyTitle: 'Verify Current PIN',
+        pinVerifySub: 'Enter current PIN to continue',
+        pinWrong: 'Incorrect PIN. Try again.',
+        pinMismatch: 'PINs did not match. Start again.',
+        pinWrongCurrent: 'Wrong current PIN.',
+        pinEnabledToast: '4-digit PIN lock enabled',
+        pinDisabledToast: 'PIN lock disabled',
+        hisabSummaryTitle: 'Account Summary',
+        dateWord: 'Date',
+        lenaShare: 'Lena Hai (To Receive)',
+        denaShare: 'Dena Hai (To Pay)',
+        allSettledShare: 'All balances are Settled (0).',
+        approxNetShare: 'Approx. Combined Net',
+        overallStmtTitle: 'Overall Ledger Statement',
+        partyStmtTitle: 'Account Statement',
+        ratesWord: 'Rates',
+        generatedWord: 'Generated',
+        partyBalancesHeading: 'Party-Wise Balances',
+        transactionsHeading: 'Transactions',
+        txHistoryHeading: 'Transaction History',
+        thParty: 'Party',
+        thDateTime: 'Date & Time',
+        thType: 'Type',
+        thNote: 'Note',
+        thDesc: 'Description',
+        thAmount: 'Amount',
+        thBalance: 'Balance',
+        noPartiesRecorded: 'No parties recorded.',
+        noMatchingTx: 'No matching transactions.',
+        toastCopied: 'Copied to clipboard',
+        toastCopyFail: 'Could not copy automatically.',
+        toastHisabCopied: 'Summary copied!',
+        toastDownloadStart: 'Download started: ',
+        toastDownloadBlocked: 'Download blocked in WebView. Use Copy Backup instead.',
+        toastStorageFull: 'Storage full or blocked. Please export backup.',
+        toastEnterName: 'Please enter a party name',
+        toastPartyUpdated: 'Party updated',
+        toastPartyAdded: 'Party added: ',
+        toastPartyDeleted: 'Party deleted',
+        toastSelectParty: 'Please select a party',
+        toastValidAmount: 'Enter a valid amount greater than 0',
+        toastEntryUpdated: 'Entry updated',
+        toastEntrySaved: 'saved',
+        toastEntryDeleted: 'Entry deleted',
+        toastRatesPositive: 'Rates must be greater than 0',
+        toastRatesUpdated: 'Exchange rates updated',
+        toastSampleLoaded: 'Sample data loaded',
+        toastInvalidJson: 'Invalid JSON format. Check your backup text.',
+        toastMissingData: 'Backup is missing parties or transactions data.',
+        toastRestored: 'Backup restored ({n} parties)',
+        toastFileReadFail: 'Failed to read selected file.',
+        toastCsvCopied: 'CSV copied! Paste into Excel or Notes.',
+        toastJsonCopied: 'Full JSON backup copied!',
+        toastPasteFirst: 'Please paste your JSON backup into the text box first.',
+        toastAllReset: 'All data has been reset',
+        toastSelectValidParty: 'Please select a valid party to print.',
+        confirmDeletePartyTitle: 'Delete "{name}"?',
+        confirmDeletePartyWithTx: 'This will permanently delete this party and all {n} recorded transaction(s).',
+        confirmDeletePartyNoTx: 'This will remove this party from your CashBook.',
+        confirmDeleteTxTitle: 'Delete Entry?',
+        confirmDeleteTxMsg: 'Permanently delete {type} of {amt}?',
+        confirmRestoreTitle: 'Restore Backup?',
+        confirmRestoreMsg: 'This will replace your current CashBook with {p} parties and {t} transactions from the backup.',
+        restoreNow: 'Restore Now',
+        resetStep1Title: 'Reset All Data? (Step 1 of 2)',
+        resetStep1Msg: 'This will erase all {p} parties and {t} transactions stored on this device.',
+        continueBtn: 'Continue',
+        resetStep2Title: 'Final Warning (Step 2 of 2)',
+        resetStep2Msg: 'Are you 100% sure? Unless you exported a JSON backup, this data cannot be recovered.',
+        eraseEverything: 'Erase Everything',
+        cats: { Customer: 'Customer', Supplier: 'Supplier', Staff: 'Staff', Friend: 'Friend', Personal: 'Personal' }
+      },
+      fr: {
+        navHome: 'Accueil',
+        navDashboard: 'Tableau',
+        navParties: 'Clients',
+        navReports: 'Rapports',
+        navSettings: 'Paramètres',
+        addEntry: 'Ajouter',
+        lenaHai: 'À Recevoir',
+        denaHai: 'À Payer',
+        settled: 'Soldé',
+        diyaFull: "J'ai Donné (-)",
+        diyaShort: 'Donné (-)',
+        diyaSub: 'Vous avez donné',
+        diyaHint: 'Vous avez donné · À Recevoir +',
+        milaFull: "J'ai Reçu (+)",
+        milaShort: 'Reçu (+)',
+        milaSub: 'Vous avez reçu',
+        milaHint: 'Vous avez reçu · À Payer +',
+        approxCombined: 'Total Combiné Approx.',
+        netLenaFull: 'Net À Recevoir',
+        netDenaFull: 'Net À Payer',
+        allSettled0: 'Tout est Soldé (0)',
+        approxLena: 'À Recevoir Approx.',
+        approxDena: 'À Payer Approx.',
+        netPrefix: 'Net ',
+        editRates: 'Modifier Taux',
+        emptyHomeTitle: 'Votre Livre de Caisse est Prêt',
+        emptyHomeSub: 'Ajoutez un client, fournisseur, employé ou ami pour suivre vos comptes en USD, CDF et INR.',
+        addFirstParty: 'Ajouter un Contact',
+        loadSample: 'Charger Exemples',
+        activeBalances: 'Soldes Actifs',
+        addPartyShort: '+ Contact',
+        viewAll: 'Tout Voir',
+        allSettledMsg: 'Tous les {n} contacts sont actuellement soldés (0).',
+        addNewEntry: 'Nouvelle Écriture',
+        searchPartyPh: 'Rechercher nom, téléphone, catégorie...',
+        partyBtn: 'Contact',
+        filterAll: 'Tous',
+        filterSettled: 'Soldé 0',
+        noPartiesYet: 'Aucun contact ajouté',
+        noMatchingParties: 'Aucun contact trouvé',
+        tapAddPartyHint: 'Appuyez sur "+ Contact" pour créer votre premier compte.',
+        tryChangeFilter: 'Essayez de modifier votre recherche ou le filtre.',
+        addParty: 'Ajouter Contact',
+        entry1: 'opération',
+        entriesN: 'opérations',
+        entriesTitle: 'Opérations',
+        whatsapp: 'WhatsApp',
+        copyHisab: 'Copier Bilan',
+        call: 'Appeler',
+        printPdf: 'Imprimer PDF',
+        noTxYet: 'Aucune transaction',
+        partyEmptyHint: "Appuyez sur <strong>J'ai Donné (-)</strong> ou <strong>J'ai Reçu (+)</strong> ci-dessous pour enregistrer une opération avec {name}.",
+        balPrefix: 'Solde : ',
+        printableTitle: 'Relevé Imprimable / PDF',
+        printableSub: 'Générer un relevé A4 propre pour un contact ou le bilan global',
+        overallSummary: 'Bilan Global (Tous les Contacts)',
+        printPdfSlash: 'Imprimer / PDF',
+        searchHistPh: 'Rechercher contact ou note...',
+        allCurrencies: 'Toutes Devises',
+        allTypes: 'Tous Types',
+        fromDate: 'Date Début',
+        toDate: 'Date Fin',
+        clearFilters: 'Effacer les Filtres',
+        filteredTag: '(Filtré)',
+        allTransactions: 'Toutes les Transactions',
+        noTxFound: 'Aucune transaction trouvée',
+        adjustFiltersHint: 'Ajustez vos filtres ou appuyez sur "+ Ajouter" pour saisir une écriture.',
+        unknownParty: 'Contact Inconnu',
+        ratesTitle: 'Taux de Change',
+        ratesDesc: 'Définissez les taux utilisés pour le Total Combiné Approx. sur le tableau de bord.',
+        ratesModalDesc: 'Utilisé uniquement pour le calcul combiné approximatif. Chaque devise reste exacte.',
+        saveRates: 'Enregistrer les Taux',
+        saveRatesShort: 'Enregistrer',
+        appearanceTitle: 'Apparence, Langue & Sécurité',
+        appearanceDesc: 'Changez la langue, le thème Clair/Sombre ou protégez votre application par un code PIN à 4 chiffres.',
+        languageLabel: 'Langue / Language',
+        languageDesc: 'Basculer entre Français et Anglais',
+        darkMode: 'Mode Sombre',
+        darkModeDesc: 'Plus confortable en faible luminosité',
+        pinLock: 'Code PIN à 4 Chiffres',
+        pinEnabledDesc: "Activé · Code PIN demandé à l'ouverture",
+        pinDisabledDesc: 'Désactivé · Accès libre sur cet appareil',
+        changePin: 'Changer le PIN',
+        lockNow: 'Verrouiller',
+        backupTitle: 'Sauvegarde, Restauration & Export (APK)',
+        backupDesc: 'Toutes les données sont enregistrées hors ligne ({p} contacts, {t} opérations). Exportez ou utilisez Copier/Coller.',
+        exportJson: 'Exporter Fichier JSON',
+        importJson: 'Importer Fichier JSON',
+        exportCsv: 'Exporter CSV (Excel)',
+        copyCsv: 'Copier le CSV',
+        copyPasteLabel: 'Copier / Coller Sauvegarde JSON (Secours APK)',
+        copyFullJson: 'Copier tout le JSON',
+        pasteJsonPh: 'Collez votre sauvegarde JSON Syed CashBooks ici pour restaurer...',
+        restorePasted: 'Restaurer depuis le Texte JSON',
+        resetTitle: 'Réinitialiser Toutes les Données',
+        resetDesc: 'Efface définitivement tous les contacts, opérations et taux de cet appareil. Faites une sauvegarde avant.',
+        cancel: 'Annuler',
+        confirm: 'Confirmer',
+        editParty: 'Modifier Contact',
+        addNewParty: 'Nouveau Contact',
+        partyNameLabel: 'Nom du Contact *',
+        partyNamePh: 'ex : Patrick Mbala, Boutique K.',
+        phoneLabel: 'Téléphone (Optionnel)',
+        phonePh: 'ex : +243 812 345 678 ou +91 98765...',
+        categoryLabel: 'Catégorie',
+        saveChanges: 'Enregistrer',
+        deleteParty: 'Supprimer le Contact',
+        editEntry: "Modifier l'Écriture",
+        quickEntry: 'Saisie Rapide',
+        selectPartyLabel: 'Choisir un Contact *',
+        newPartyBtn: '+ Nouveau',
+        noteLabel: 'Note / Détails',
+        notePh: 'Espèces, Facture, Virement...',
+        dateTimeLabel: 'Date & Heure',
+        updateEntry: 'Mettre à Jour',
+        saveDiya: "Enregistrer J'ai Donné (-)",
+        saveMila: "Enregistrer J'ai Reçu (+)",
+        deleteEntry: "Supprimer l'Écriture",
+        deleteBtn: 'Supprimer',
+        pinEnterTitle: 'Entrez le Code PIN',
+        pinUnlockSub: 'Déverrouiller Syed CashBooks',
+        pinCreateTitle: 'Créer un Code PIN',
+        pinCreateSub: 'Choisissez 4 chiffres pour protéger vos comptes',
+        pinConfirmTitle: 'Confirmer le Code PIN',
+        pinConfirmSub: 'Saisissez à nouveau votre code PIN',
+        pinVerifyTitle: 'Vérifier le Code Actuel',
+        pinVerifySub: 'Entrez le PIN actuel pour continuer',
+        pinWrong: 'Code PIN incorrect. Réessayez.',
+        pinMismatch: 'Les codes ne correspondent pas. Recommencez.',
+        pinWrongCurrent: 'Code PIN actuel incorrect.',
+        pinEnabledToast: 'Verrouillage PIN activé',
+        pinDisabledToast: 'Verrouillage PIN désactivé',
+        hisabSummaryTitle: 'Relevé de Compte',
+        dateWord: 'Date',
+        lenaShare: 'À Recevoir',
+        denaShare: 'À Payer',
+        allSettledShare: 'Tous les soldes sont Soldés (0).',
+        approxNetShare: 'Net Combiné Approx.',
+        overallStmtTitle: 'Relevé Global des Comptes',
+        partyStmtTitle: 'Relevé de Compte',
+        ratesWord: 'Taux',
+        generatedWord: 'Généré le',
+        partyBalancesHeading: 'Soldes par Contact',
+        transactionsHeading: 'Transactions',
+        txHistoryHeading: 'Historique des Transactions',
+        thParty: 'Contact',
+        thDateTime: 'Date & Heure',
+        thType: 'Type',
+        thNote: 'Note',
+        thDesc: 'Description',
+        thAmount: 'Montant',
+        thBalance: 'Solde',
+        noPartiesRecorded: 'Aucun contact enregistré.',
+        noMatchingTx: 'Aucune transaction correspondante.',
+        toastCopied: 'Copié dans le presse-papiers',
+        toastCopyFail: 'Impossible de copier automatiquement.',
+        toastHisabCopied: 'Relevé copié !',
+        toastDownloadStart: 'Téléchargement : ',
+        toastDownloadBlocked: 'Téléchargement bloqué. Utilisez Copier JSON.',
+        toastStorageFull: 'Stockage plein ou bloqué. Exportez une sauvegarde.',
+        toastEnterName: 'Veuillez saisir un nom de contact',
+        toastPartyUpdated: 'Contact mis à jour',
+        toastPartyAdded: 'Contact ajouté : ',
+        toastPartyDeleted: 'Contact supprimé',
+        toastSelectParty: 'Veuillez choisir un contact',
+        toastValidAmount: 'Entrez un montant supérieur à 0',
+        toastEntryUpdated: 'Écriture mise à jour',
+        toastEntrySaved: 'enregistré',
+        toastEntryDeleted: 'Écriture supprimée',
+        toastRatesPositive: 'Les taux doivent être supérieurs à 0',
+        toastRatesUpdated: 'Taux de change mis à jour',
+        toastSampleLoaded: 'Exemples chargés',
+        toastInvalidJson: 'Format JSON invalide. Vérifiez le texte collé.',
+        toastMissingData: 'La sauvegarde ne contient pas de données valides.',
+        toastRestored: 'Sauvegarde restaurée ({n} contacts)',
+        toastFileReadFail: 'Impossible de lire le fichier sélectionné.',
+        toastCsvCopied: 'CSV copié ! Collez-le dans Excel ou Notes.',
+        toastJsonCopied: 'Sauvegarde JSON copiée !',
+        toastPasteFirst: 'Collez votre sauvegarde JSON dans la zone de texte.',
+        toastAllReset: 'Toutes les données ont été effacées',
+        toastSelectValidParty: 'Sélectionnez un contact valide à imprimer.',
+        confirmDeletePartyTitle: 'Supprimer « {name} » ?',
+        confirmDeletePartyWithTx: 'Cela supprimera définitivement ce contact et ses {n} opération(s).',
+        confirmDeletePartyNoTx: 'Cela retirera ce contact de votre livre de caisse.',
+        confirmDeleteTxTitle: "Supprimer l'écriture ?",
+        confirmDeleteTxMsg: 'Supprimer définitivement {type} de {amt} ?',
+        confirmRestoreTitle: 'Restaurer la sauvegarde ?',
+        confirmRestoreMsg: 'Cela remplacera vos données actuelles par {p} contacts et {t} opérations.',
+        restoreNow: 'Restaurer',
+        resetStep1Title: 'Tout Réinitialiser ? (Étape 1/2)',
+        resetStep1Msg: 'Cela effacera les {p} contacts et {t} opérations sur cet appareil.',
+        continueBtn: 'Continuer',
+        resetStep2Title: 'Dernier Avertissement (Étape 2/2)',
+        resetStep2Msg: 'Êtes-vous sûr à 100 % ? Sans sauvegarde JSON, les données seront perdues.',
+        eraseEverything: 'Tout Effacer',
+        cats: { Customer: 'Client', Supplier: 'Fournisseur', Staff: 'Personnel', Friend: 'Ami', Personal: 'Privé' }
+      }
+    };
+
+    function getLang() {
+      return (db && db.settings && db.settings.lang === 'fr') ? 'fr' : 'en';
+    }
+
+    function t(key, vars) {
+      const dict = I18N[getLang()] || I18N.en;
+      let str = dict[key] != null ? dict[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+      if (vars) {
+        Object.keys(vars).forEach(k => {
+          str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+        });
+      }
+      return str;
+    }
+
+    function catLabel(cat) {
+      const dict = I18N[getLang()] || I18N.en;
+      return (dict.cats && dict.cats[cat]) || cat;
+    }
+
+    function toggleLanguage() {
+      db.settings.lang = getLang() === 'en' ? 'fr' : 'en';
+      document.documentElement.lang = db.settings.lang;
+      saveData();
+      showToast(db.settings.lang === 'fr' ? 'Langue : Français' : 'Language: English');
+      render();
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'en' && lang !== 'fr') return;
+      db.settings.lang = lang;
+      document.documentElement.lang = lang;
+      saveData();
+      showToast(lang === 'fr' ? 'Langue : Français' : 'Language: English');
+      render();
+    }
 
     /* ============================================================
        STATE & PERSISTENCE
@@ -1627,6 +2102,7 @@
           rates: { CDF: 2850, INR: 85 },
           combinedCurrency: 'USD',
           theme: 'light',
+          lang: 'en',
           pinEnabled: false,
           pinHash: '',
           lastCurrency: 'USD'
@@ -1665,7 +2141,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       } catch (e) {
-        showToast('Storage full or blocked. Please export backup.');
+        showToast(t('toastStorageFull'));
       }
     }
 
@@ -1709,6 +2185,7 @@
           rates,
           combinedCurrency: CURRENCIES.includes(s.combinedCurrency) ? s.combinedCurrency : 'USD',
           theme: s.theme === 'dark' ? 'dark' : 'light',
+          lang: s.lang === 'fr' ? 'fr' : 'en',
           pinEnabled: Boolean(s.pinEnabled && s.pinHash),
           pinHash: typeof s.pinHash === 'string' ? s.pinHash : '',
           lastCurrency: CURRENCIES.includes(s.lastCurrency) ? s.lastCurrency : 'USD'
@@ -1917,9 +2394,9 @@
     }
 
     function statusLabel(net) {
-      if (net > 0) return 'Lena Hai';
-      if (net < 0) return 'Dena Hai';
-      return 'Settled';
+      if (net > 0) return t('lenaHai');
+      if (net < 0) return t('denaHai');
+      return t('settled');
     }
 
     function statusClass(net) {
@@ -1957,7 +2434,7 @@
     function copyTextOfflineSafe(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg || 'Copied to clipboard');
+          showToast(successMsg || t('toastCopied'));
         }).catch(() => fallbackCopy(text, successMsg));
       } else {
         fallbackCopy(text, successMsg);
@@ -1976,9 +2453,9 @@
         ta.setSelectionRange(0, text.length);
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(successMsg || 'Copied to clipboard');
+        showToast(successMsg || t('toastCopied'));
       } catch (e) {
-        showToast('Could not copy automatically.');
+        showToast(t('toastCopyFail'));
       }
     }
 
@@ -1995,9 +2472,9 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
         }, 250);
-        showToast('Download started: ' + filename);
+        showToast(t('toastDownloadStart') + filename);
       } catch (e) {
-        showToast('Download blocked in WebView. Use Copy Backup instead.');
+        showToast(t('toastDownloadBlocked'));
       }
     }
 
@@ -2008,20 +2485,20 @@
       const bal = getPartyBalances(party.id);
       const todayStr = formatDateShort(nowLocalInput()).split(',')[0];
       const lines = [
-        'Hisab Summary — ' + party.name,
-        'Date: ' + todayStr,
+        t('hisabSummaryTitle') + ' — ' + party.name,
+        t('dateWord') + ': ' + todayStr,
         ''
       ];
       let hasAny = false;
       CURRENCIES.forEach(cur => {
         if (bal[cur] !== 0) {
           hasAny = true;
-          const dir = bal[cur] > 0 ? 'Lena Hai (To Receive)' : 'Dena Hai (To Pay)';
+          const dir = bal[cur] > 0 ? t('lenaShare') : t('denaShare');
           lines.push('• ' + cur + ': ' + formatAmount(bal[cur], cur) + ' — ' + dir);
         }
       });
       if (!hasAny) {
-        lines.push('All balances are Settled (0).');
+        lines.push(t('allSettledShare'));
       } else {
         const target = db.settings.combinedCurrency || 'USD';
         const approxNet = round2(
@@ -2031,13 +2508,13 @@
         );
         const activeCount = CURRENCIES.filter(c => bal[c] !== 0).length;
         if (activeCount > 1) {
-          const dir = approxNet > 0 ? 'Lena Hai' : (approxNet < 0 ? 'Dena Hai' : 'Settled');
+          const dir = statusLabel(approxNet);
           lines.push('');
-          lines.push('Approx. Combined Net (' + target + '): ' + formatAmount(approxNet, target) + ' (' + dir + ')');
+          lines.push(t('approxNetShare') + ' (' + target + '): ' + formatAmount(approxNet, target) + ' (' + dir + ')');
         }
       }
       lines.push('');
-      lines.push('Shared via HisabKhata');
+      lines.push(APP_NAME + ' — ' + POWERED_BY);
       return lines.join('\n');
     }
 
@@ -2059,72 +2536,74 @@
         const rowsHtml = db.parties.map(p => {
           const b = partyBalMap[p.id] || { USD: 0, CDF: 0, INR: 0 };
           return '<tr>' +
-            '<td><strong>' + escapeHtml(p.name) + '</strong><br><span style="color:#64748B">' + escapeHtml(p.category) + (p.phone ? ' · ' + escapeHtml(p.phone) : '') + '</span></td>' +
+            '<td><strong>' + escapeHtml(p.name) + '</strong><br><span style="color:#64748B">' + escapeHtml(catLabel(p.category)) + (p.phone ? ' · ' + escapeHtml(p.phone) : '') + '</span></td>' +
             '<td class="print-right ' + (b.USD > 0 ? 'print-green' : b.USD < 0 ? 'print-red' : '') + '">' + (b.USD === 0 ? '0' : formatAmount(b.USD, 'USD') + ' (' + statusLabel(b.USD) + ')') + '</td>' +
             '<td class="print-right ' + (b.CDF > 0 ? 'print-green' : b.CDF < 0 ? 'print-red' : '') + '">' + (b.CDF === 0 ? '0' : formatAmount(b.CDF, 'CDF') + ' (' + statusLabel(b.CDF) + ')') + '</td>' +
             '<td class="print-right ' + (b.INR > 0 ? 'print-green' : b.INR < 0 ? 'print-red' : '') + '">' + (b.INR === 0 ? '0' : formatAmount(b.INR, 'INR') + ' (' + statusLabel(b.INR) + ')') + '</td>' +
             '</tr>';
         }).join('');
 
-        const txRows = getFilteredGlobalTransactions().map(t => {
-          const p = db.parties.find(x => x.id === t.partyId);
+        const filteredGlobal = getFilteredGlobalTransactions();
+        const txRows = filteredGlobal.map(tx => {
+          const p = db.parties.find(x => x.id === tx.partyId);
           return '<tr>' +
-            '<td>' + escapeHtml(formatDateShort(t.date)) + '</td>' +
-            '<td>' + escapeHtml(p ? p.name : 'Unknown') + '</td>' +
-            '<td>' + (t.type === 'diya' ? 'Maine Diya (-)' : 'Mujhe Mila (+)') + '</td>' +
-            '<td>' + escapeHtml(t.note || '—') + '</td>' +
-            '<td class="print-right ' + (t.type === 'diya' ? 'print-red' : 'print-green') + '">' + formatAmount(t.amount, t.currency) + '</td>' +
+            '<td>' + escapeHtml(formatDateShort(tx.date)) + '</td>' +
+            '<td>' + escapeHtml(p ? p.name : t('unknownParty')) + '</td>' +
+            '<td>' + escapeHtml(tx.type === 'diya' ? t('diyaFull') : t('milaFull')) + '</td>' +
+            '<td>' + escapeHtml(tx.note || '—') + '</td>' +
+            '<td class="print-right ' + (tx.type === 'diya' ? 'print-red' : 'print-green') + '">' + formatAmount(tx.amount, tx.currency) + '</td>' +
             '</tr>';
         }).join('');
 
         printEl.innerHTML =
           '<div class="print-header">' +
-            '<div><h1 class="print-title">HisabKhata — Overall Ledger Statement</h1>' +
-            '<p class="print-sub">Rates: 1 USD = ' + db.settings.rates.CDF + ' CDF · 1 USD = ' + db.settings.rates.INR + ' INR</p></div>' +
-            '<div style="text-align:right"><p class="print-sub">Generated: ' + escapeHtml(nowStr) + '</p>' +
-            '<p class="print-sub">Approx. Net (' + combined.currency + '): <strong>' + formatAmount(combined.net, combined.currency) + ' (' + statusLabel(combined.net) + ')</strong></p></div>' +
+            '<div><h1 class="print-title">' + APP_NAME + ' — ' + escapeHtml(t('overallStmtTitle')) + '</h1>' +
+            '<p class="print-sub">' + escapeHtml(t('ratesWord')) + ': 1 USD = ' + db.settings.rates.CDF + ' CDF · 1 USD = ' + db.settings.rates.INR + ' INR</p>' +
+            '<p class="print-sub">' + POWERED_BY + '</p></div>' +
+            '<div style="text-align:right"><p class="print-sub">' + escapeHtml(t('generatedWord')) + ': ' + escapeHtml(nowStr) + '</p>' +
+            '<p class="print-sub">' + escapeHtml(t('approxNetShare')) + ' (' + combined.currency + '): <strong>' + formatAmount(combined.net, combined.currency) + ' (' + statusLabel(combined.net) + ')</strong></p></div>' +
           '</div>' +
           '<div class="print-summary-grid">' +
             CURRENCIES.map(c =>
               '<div class="print-box">' +
                 '<div style="font-weight:700;margin-bottom:4px">' + CURR_META[c].label + '</div>' +
-                '<div>Lena Hai: <span class="print-green">' + formatAmount(totals[c].lena, c) + '</span></div>' +
-                '<div>Dena Hai: <span class="print-red">' + formatAmount(totals[c].dena, c) + '</span></div>' +
-                '<div>Net: <strong>' + formatAmount(totals[c].net, c) + ' (' + statusLabel(totals[c].net) + ')</strong></div>' +
+                '<div>' + escapeHtml(t('lenaHai')) + ': <span class="print-green">' + formatAmount(totals[c].lena, c) + '</span></div>' +
+                '<div>' + escapeHtml(t('denaHai')) + ': <span class="print-red">' + formatAmount(totals[c].dena, c) + '</span></div>' +
+                '<div>' + escapeHtml(t('netPrefix')) + ': <strong>' + formatAmount(totals[c].net, c) + ' (' + statusLabel(totals[c].net) + ')</strong></div>' +
               '</div>'
             ).join('') +
           '</div>' +
-          '<h2 style="font-size:14px;margin:14px 0 6px">Party-Wise Balances (' + db.parties.length + ')</h2>' +
-          '<table class="print-table"><thead><tr><th>Party</th><th class="print-right">USD ($)</th><th class="print-right">CDF (FC)</th><th class="print-right">INR (₹)</th></tr></thead><tbody>' +
-            (rowsHtml || '<tr><td colspan="4">No parties recorded.</td></tr>') +
+          '<h2 style="font-size:14px;margin:14px 0 6px">' + escapeHtml(t('partyBalancesHeading')) + ' (' + db.parties.length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>' + escapeHtml(t('thParty')) + '</th><th class="print-right">USD ($)</th><th class="print-right">CDF (FC)</th><th class="print-right">INR (₹)</th></tr></thead><tbody>' +
+            (rowsHtml || '<tr><td colspan="4">' + escapeHtml(t('noPartiesRecorded')) + '</td></tr>') +
           '</tbody></table>' +
-          '<h2 style="font-size:14px;margin:18px 0 6px">Transactions (' + getFilteredGlobalTransactions().length + ')</h2>' +
-          '<table class="print-table"><thead><tr><th>Date & Time</th><th>Party</th><th>Type</th><th>Note</th><th class="print-right">Amount</th></tr></thead><tbody>' +
-            (txRows || '<tr><td colspan="5">No matching transactions.</td></tr>') +
+          '<h2 style="font-size:14px;margin:18px 0 6px">' + escapeHtml(t('transactionsHeading')) + ' (' + filteredGlobal.length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>' + escapeHtml(t('thDateTime')) + '</th><th>' + escapeHtml(t('thParty')) + '</th><th>' + escapeHtml(t('thType')) + '</th><th>' + escapeHtml(t('thNote')) + '</th><th class="print-right">' + escapeHtml(t('thAmount')) + '</th></tr></thead><tbody>' +
+            (txRows || '<tr><td colspan="5">' + escapeHtml(t('noMatchingTx')) + '</td></tr>') +
           '</tbody></table>';
       } else {
         const party = db.parties.find(p => p.id === scope);
         if (!party) {
-          showToast('Please select a valid party to print.');
+          showToast(t('toastSelectValidParty'));
           return;
         }
         const bal = getPartyBalances(party.id);
         const txs = getPartyTransactionsWithRunning(party.id);
-        const txRows = txs.map(t =>
+        const txRows = txs.map(tx =>
           '<tr>' +
-            '<td>' + escapeHtml(formatDateShort(t.date)) + '</td>' +
-            '<td>' + escapeHtml(t.note || '—') + '</td>' +
-            '<td class="print-right ' + (t.type === 'diya' ? 'print-red' : '') + '">' + (t.type === 'diya' ? formatAmount(t.amount, t.currency) : '—') + '</td>' +
-            '<td class="print-right ' + (t.type === 'mila' ? 'print-green' : '') + '">' + (t.type === 'mila' ? formatAmount(t.amount, t.currency) : '—') + '</td>' +
-            '<td class="print-right">' + formatAmount(t.runningBalance, t.currency) + ' (' + statusLabel(t.runningBalance) + ')</td>' +
+            '<td>' + escapeHtml(formatDateShort(tx.date)) + '</td>' +
+            '<td>' + escapeHtml(tx.note || '—') + '</td>' +
+            '<td class="print-right ' + (tx.type === 'diya' ? 'print-red' : '') + '">' + (tx.type === 'diya' ? formatAmount(tx.amount, tx.currency) : '—') + '</td>' +
+            '<td class="print-right ' + (tx.type === 'mila' ? 'print-green' : '') + '">' + (tx.type === 'mila' ? formatAmount(tx.amount, tx.currency) : '—') + '</td>' +
+            '<td class="print-right">' + formatAmount(tx.runningBalance, tx.currency) + ' (' + statusLabel(tx.runningBalance) + ')</td>' +
           '</tr>'
         ).join('');
 
         printEl.innerHTML =
           '<div class="print-header">' +
-            '<div><h1 class="print-title">Khata Statement — ' + escapeHtml(party.name) + '</h1>' +
-            '<p class="print-sub">' + escapeHtml(party.category) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') + '</p></div>' +
-            '<div style="text-align:right"><p class="print-sub">Generated: ' + escapeHtml(nowStr) + '</p><p class="print-sub">HisabKhata</p></div>' +
+            '<div><h1 class="print-title">' + escapeHtml(t('partyStmtTitle')) + ' — ' + escapeHtml(party.name) + '</h1>' +
+            '<p class="print-sub">' + escapeHtml(catLabel(party.category)) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') + '</p></div>' +
+            '<div style="text-align:right"><p class="print-sub">' + escapeHtml(t('generatedWord')) + ': ' + escapeHtml(nowStr) + '</p><p class="print-sub">' + APP_NAME + ' · ' + POWERED_BY + '</p></div>' +
           '</div>' +
           '<div class="print-summary-grid">' +
             CURRENCIES.map(c =>
@@ -2136,9 +2615,9 @@
               '</div>'
             ).join('') +
           '</div>' +
-          '<h2 style="font-size:14px;margin:14px 0 6px">Transaction History (' + txs.length + ')</h2>' +
-          '<table class="print-table"><thead><tr><th>Date & Time</th><th>Description</th><th class="print-right">Maine Diya (-)</th><th class="print-right">Mujhe Mila (+)</th><th class="print-right">Balance</th></tr></thead><tbody>' +
-            (txRows || '<tr><td colspan="5">No transactions yet.</td></tr>') +
+          '<h2 style="font-size:14px;margin:14px 0 6px">' + escapeHtml(t('txHistoryHeading')) + ' (' + txs.length + ')</h2>' +
+          '<table class="print-table"><thead><tr><th>' + escapeHtml(t('thDateTime')) + '</th><th>' + escapeHtml(t('thDesc')) + '</th><th class="print-right">' + escapeHtml(t('diyaFull')) + '</th><th class="print-right">' + escapeHtml(t('milaFull')) + '</th><th class="print-right">' + escapeHtml(t('thBalance')) + '</th></tr></thead><tbody>' +
+            (txRows || '<tr><td colspan="5">' + escapeHtml(t('noTxYet')) + '</td></tr>') +
           '</tbody></table>';
       }
 
@@ -2198,17 +2677,17 @@
       const dots = document.querySelectorAll('#pin-dots .pin-dot');
 
       if (pinSession.mode === 'unlock') {
-        titleEl.textContent = 'Enter 4-Digit PIN';
-        subEl.textContent = 'Unlock HisabKhata';
+        titleEl.textContent = t('pinEnterTitle');
+        subEl.textContent = t('pinUnlockSub');
       } else if (pinSession.mode === 'set1') {
-        titleEl.textContent = 'Create 4-Digit PIN';
-        subEl.textContent = 'Choose a PIN to protect your Khata';
+        titleEl.textContent = t('pinCreateTitle');
+        subEl.textContent = t('pinCreateSub');
       } else if (pinSession.mode === 'set2') {
-        titleEl.textContent = 'Confirm 4-Digit PIN';
-        subEl.textContent = 'Re-enter your new PIN';
+        titleEl.textContent = t('pinConfirmTitle');
+        subEl.textContent = t('pinConfirmSub');
       } else if (pinSession.mode === 'verify_disable') {
-        titleEl.textContent = 'Verify Current PIN';
-        subEl.textContent = 'Enter current PIN to continue';
+        titleEl.textContent = t('pinVerifyTitle');
+        subEl.textContent = t('pinVerifySub');
       }
 
       dots.forEach((d, idx) => d.classList.toggle('filled', idx < pinSession.entered.length));
@@ -2218,7 +2697,7 @@
       const keys = ['1','2','3','4','5','6','7','8','9', pinSession.mode === 'unlock' ? '' : 'Cancel', '0', 'BACK'];
       keypad.innerHTML = keys.map(k => {
         if (k === '') return '<div></div>';
-        if (k === 'Cancel') return '<button type="button" class="pin-key muted-key" data-pin-key="CANCEL">Cancel</button>';
+        if (k === 'Cancel') return '<button type="button" class="pin-key muted-key" data-pin-key="CANCEL">' + escapeHtml(t('cancel')) + '</button>';
         if (k === 'BACK') return '<button type="button" class="pin-key muted-key" data-pin-key="BACK" aria-label="Backspace">' + ICONS.backspace + '</button>';
         return '<button type="button" class="pin-key num" data-pin-key="' + k + '">' + k + '</button>';
       }).join('');
@@ -2260,7 +2739,7 @@
           closePinScreen();
           render();
         } else {
-          shakePinDots('Incorrect PIN. Try again.');
+          shakePinDots(t('pinWrong'));
         }
       } else if (pinSession.mode === 'set1') {
         pinSession.firstPin = val;
@@ -2274,19 +2753,19 @@
           ui.unlocked = true;
           saveData();
           closePinScreen();
-          showToast('4-digit PIN lock enabled');
+          showToast(t('pinEnabledToast'));
           render();
         } else {
           pinSession.mode = 'set1';
           pinSession.firstPin = '';
-          shakePinDots('PINs did not match. Start again.');
+          shakePinDots(t('pinMismatch'));
         }
       } else if (pinSession.mode === 'verify_disable') {
         if (hashPin(val) === db.settings.pinHash) {
           closePinScreen();
           if (pinSession.onSuccess) pinSession.onSuccess();
         } else {
-          shakePinDots('Wrong current PIN.');
+          shakePinDots(t('pinWrongCurrent'));
         }
       }
     }
@@ -2331,14 +2810,14 @@
         const isSecond = opts.doubleConfirm && step === 2;
         openModal(
           '<div class="sheet-header">' +
-            '<h2 class="sheet-title">' + escapeHtml(isSecond ? (opts.secondTitle || 'Final Confirmation') : opts.title) + '</h2>' +
+            '<h2 class="sheet-title">' + escapeHtml(isSecond ? (opts.secondTitle || t('confirm')) : opts.title) + '</h2>' +
             '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
           '</div>' +
-          '<p class="text-secondary" style="margin:0 0 20px;line-height:1.5">' + escapeHtml(isSecond ? (opts.secondMessage || 'This action cannot be undone.') : opts.message) + '</p>' +
+          '<p class="text-secondary" style="margin:0 0 20px;line-height:1.5">' + escapeHtml(isSecond ? (opts.secondMessage || '') : opts.message) + '</p>' +
           '<div class="form-row-2">' +
-            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">' + escapeHtml(t('cancel')) + '</button>' +
             '<button type="button" class="btn ' + (opts.danger ? 'btn-red' : 'btn-primary') + '" id="m-confirm">' +
-              escapeHtml(isSecond ? (opts.secondConfirmText || 'Yes, Erase All') : (opts.confirmText || 'Confirm')) +
+              escapeHtml(isSecond ? (opts.secondConfirmText || t('eraseEverything')) : (opts.confirmText || t('confirm'))) +
             '</button>' +
           '</div>',
           sheet => {
@@ -2364,31 +2843,31 @@
       const p = existingParty || { name: '', phone: '', category: 'Customer' };
       openModal(
         '<div class="sheet-header">' +
-          '<h2 class="sheet-title">' + (isEdit ? 'Edit Party' : 'Add New Party') + '</h2>' +
+          '<h2 class="sheet-title">' + escapeHtml(isEdit ? t('editParty') : t('addNewParty')) + '</h2>' +
           '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
         '</div>' +
         '<form id="party-form">' +
           '<div class="form-group">' +
-            '<label class="form-label" for="pf-name">Party Name *</label>' +
-            '<input class="input" id="pf-name" type="text" required maxlength="80" placeholder="e.g., Rahul Traders, Jean-Luc" value="' + escapeHtml(p.name) + '" />' +
+            '<label class="form-label" for="pf-name">' + escapeHtml(t('partyNameLabel')) + '</label>' +
+            '<input class="input" id="pf-name" type="text" required maxlength="80" placeholder="' + escapeHtml(t('partyNamePh')) + '" value="' + escapeHtml(p.name) + '" />' +
           '</div>' +
           '<div class="form-group">' +
-            '<label class="form-label" for="pf-phone">Phone Number (Optional)</label>' +
-            '<input class="input" id="pf-phone" type="tel" maxlength="30" placeholder="e.g., +243 812 345 678 or +91 98765..." value="' + escapeHtml(p.phone) + '" />' +
+            '<label class="form-label" for="pf-phone">' + escapeHtml(t('phoneLabel')) + '</label>' +
+            '<input class="input" id="pf-phone" type="tel" maxlength="30" placeholder="' + escapeHtml(t('phonePh')) + '" value="' + escapeHtml(p.phone) + '" />' +
           '</div>' +
           '<div class="form-group">' +
-            '<label class="form-label">Category</label>' +
+            '<label class="form-label">' + escapeHtml(t('categoryLabel')) + '</label>' +
             '<div class="filter-scroll" id="pf-cats">' +
               CATEGORIES.map(c =>
-                '<button type="button" class="filter-btn ' + (p.category === c ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>'
+                '<button type="button" class="filter-btn ' + (p.category === c ? 'active' : '') + '" data-cat="' + c + '">' + escapeHtml(catLabel(c)) + '</button>'
               ).join('') +
             '</div>' +
           '</div>' +
           '<div class="form-row-2" style="margin-top:18px">' +
-            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
-            '<button type="submit" class="btn btn-primary">' + (isEdit ? 'Save Changes' : 'Add Party') + '</button>' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">' + escapeHtml(t('cancel')) + '</button>' +
+            '<button type="submit" class="btn btn-primary">' + escapeHtml(isEdit ? t('saveChanges') : t('addParty')) + '</button>' +
           '</div>' +
-          (isEdit ? '<div style="margin-top:12px"><button type="button" class="btn btn-danger-outline btn-block" id="pf-delete">' + ICONS.trash + ' Delete Party</button></div>' : '') +
+          (isEdit ? '<div style="margin-top:12px"><button type="button" class="btn btn-danger-outline btn-block" id="pf-delete">' + ICONS.trash + ' ' + escapeHtml(t('deleteParty')) + '</button></div>' : '') +
         '</form>',
         sheet => {
           let selectedCat = p.category || 'Customer';
@@ -2410,7 +2889,7 @@
             const name = sheet.querySelector('#pf-name').value.trim();
             const phone = sheet.querySelector('#pf-phone').value.trim();
             if (!name) {
-              showToast('Please enter a party name');
+              showToast(t('toastEnterName'));
               return;
             }
             let savedParty;
@@ -2420,7 +2899,7 @@
               existingParty.category = selectedCat;
               existingParty.updatedAt = Date.now();
               savedParty = existingParty;
-              showToast('Party updated');
+              showToast(t('toastPartyUpdated'));
             } else {
               savedParty = {
                 id: uid('pty'),
@@ -2431,7 +2910,7 @@
                 updatedAt: Date.now()
               };
               db.parties.unshift(savedParty);
-              showToast('Party added: ' + name);
+              showToast(t('toastPartyAdded') + name);
             }
             saveData();
             closeModal();
@@ -2442,20 +2921,20 @@
           const delBtn = sheet.querySelector('#pf-delete');
           if (delBtn) {
             delBtn.onclick = function () {
-              const txCount = db.transactions.filter(t => t.partyId === existingParty.id).length;
+              const txCount = db.transactions.filter(tx => tx.partyId === existingParty.id).length;
               openConfirmModal({
-                title: 'Delete "' + existingParty.name + '"?',
+                title: t('confirmDeletePartyTitle', { name: existingParty.name }),
                 message: txCount > 0
-                  ? 'This will permanently delete this party and all ' + txCount + ' recorded transaction(s).'
-                  : 'This will remove this party from your Khata.',
-                confirmText: 'Delete Party',
+                  ? t('confirmDeletePartyWithTx', { n: txCount })
+                  : t('confirmDeletePartyNoTx'),
+                confirmText: t('deleteParty'),
                 danger: true,
                 onConfirm: function () {
                   db.parties = db.parties.filter(x => x.id !== existingParty.id);
-                  db.transactions = db.transactions.filter(t => t.partyId !== existingParty.id);
+                  db.transactions = db.transactions.filter(tx => tx.partyId !== existingParty.id);
                   if (ui.activePartyId === existingParty.id) ui.activePartyId = null;
                   saveData();
-                  showToast('Party deleted');
+                  showToast(t('toastPartyDeleted'));
                   render();
                 }
               });
@@ -2466,7 +2945,6 @@
     }
 
     function openTransactionModal(opts) {
-      // opts: { partyId?, type?, tx? }
       const isEdit = Boolean(opts && opts.tx);
       const tx = isEdit ? opts.tx : null;
       let selectedPartyId = isEdit ? tx.partyId : (opts && opts.partyId ? opts.partyId : (db.parties[0] ? db.parties[0].id : ''));
@@ -2488,27 +2966,27 @@
 
       openModal(
         '<div class="sheet-header">' +
-          '<h2 class="sheet-title">' + (isEdit ? 'Edit Entry' : (lockedPartyObj ? lockedPartyObj.name : 'Quick Entry')) + '</h2>' +
+          '<h2 class="sheet-title">' + escapeHtml(isEdit ? t('editEntry') : (lockedPartyObj ? lockedPartyObj.name : t('quickEntry'))) + '</h2>' +
           '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
         '</div>' +
         '<form id="tx-form">' +
           (!lockedParty
             ? '<div class="form-group">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
-                  '<label class="form-label" for="tf-party" style="margin:0">Select Party *</label>' +
-                  '<button type="button" class="text-link-btn" id="tf-new-party" style="padding:2px 6px">+ New Party</button>' +
+                  '<label class="form-label" for="tf-party" style="margin:0">' + escapeHtml(t('selectPartyLabel')) + '</label>' +
+                  '<button type="button" class="text-link-btn" id="tf-new-party" style="padding:2px 6px">' + escapeHtml(t('newPartyBtn')) + '</button>' +
                 '</div>' +
                 '<select class="select" id="tf-party" required>' +
                   db.parties.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p =>
-                    '<option value="' + escapeHtml(p.id) + '" ' + (p.id === selectedPartyId ? 'selected' : '') + '>' + escapeHtml(p.name) + ' (' + escapeHtml(p.category) + ')</option>'
+                    '<option value="' + escapeHtml(p.id) + '" ' + (p.id === selectedPartyId ? 'selected' : '') + '>' + escapeHtml(p.name) + ' (' + escapeHtml(catLabel(p.category)) + ')</option>'
                   ).join('') +
                 '</select>' +
               '</div>'
             : ''
           ) +
           '<div class="type-toggle-grid" id="tf-type-grid">' +
-            '<button type="button" class="type-opt ' + (selectedType === 'diya' ? 'active-diya' : '') + '" data-type="diya">Maine Diya (-)<small>You Gave · Lena Hai +</small></button>' +
-            '<button type="button" class="type-opt ' + (selectedType === 'mila' ? 'active-mila' : '') + '" data-type="mila">Mujhe Mila (+)<small>You Got · Dena Hai +</small></button>' +
+            '<button type="button" class="type-opt ' + (selectedType === 'diya' ? 'active-diya' : '') + '" data-type="diya">' + escapeHtml(t('diyaFull')) + '<small>' + escapeHtml(t('diyaHint')) + '</small></button>' +
+            '<button type="button" class="type-opt ' + (selectedType === 'mila' ? 'active-mila' : '') + '" data-type="mila">' + escapeHtml(t('milaFull')) + '<small>' + escapeHtml(t('milaHint')) + '</small></button>' +
           '</div>' +
           '<div class="curr-picker" id="tf-curr-grid">' +
             CURRENCIES.map(c =>
@@ -2521,18 +2999,18 @@
           '</div>' +
           '<div class="form-row-2">' +
             '<div class="form-group">' +
-              '<label class="form-label" for="tf-note">Note / Details</label>' +
-              '<input class="input" id="tf-note" type="text" maxlength="140" placeholder="Cash, Invoice, Transfer..." value="' + escapeHtml(noteVal) + '" />' +
+              '<label class="form-label" for="tf-note">' + escapeHtml(t('noteLabel')) + '</label>' +
+              '<input class="input" id="tf-note" type="text" maxlength="140" placeholder="' + escapeHtml(t('notePh')) + '" value="' + escapeHtml(noteVal) + '" />' +
             '</div>' +
             '<div class="form-group">' +
-              '<label class="form-label" for="tf-date">Date & Time</label>' +
+              '<label class="form-label" for="tf-date">' + escapeHtml(t('dateTimeLabel')) + '</label>' +
               '<input class="input" id="tf-date" type="datetime-local" required value="' + escapeHtml(dateVal) + '" />' +
             '</div>' +
           '</div>' +
           '<button type="submit" id="tf-submit" class="btn btn-block ' + (selectedType === 'diya' ? 'btn-red' : 'btn-green') + '" style="min-height:48px;font-size:15px">' +
-            (isEdit ? 'Update Entry' : (selectedType === 'diya' ? 'Save Maine Diya (-)' : 'Save Mujhe Mila (+)')) +
+            escapeHtml(isEdit ? t('updateEntry') : (selectedType === 'diya' ? t('saveDiya') : t('saveMila'))) +
           '</button>' +
-          (isEdit ? '<button type="button" class="btn btn-danger-outline btn-block" id="tf-delete" style="margin-top:10px">' + ICONS.trash + ' Delete Entry</button>' : '') +
+          (isEdit ? '<button type="button" class="btn btn-danger-outline btn-block" id="tf-delete" style="margin-top:10px">' + ICONS.trash + ' ' + escapeHtml(t('deleteEntry')) + '</button>' : '') +
         '</form>',
         sheet => {
           sheet.querySelector('#m-close').onclick = closeModal;
@@ -2550,7 +3028,7 @@
             const btn = sheet.querySelector('#tf-submit');
             btn.className = 'btn btn-block ' + (selectedType === 'diya' ? 'btn-red' : 'btn-green');
             if (!isEdit) {
-              btn.textContent = selectedType === 'diya' ? 'Save Maine Diya (-)' : 'Save Mujhe Mila (+)';
+              btn.textContent = selectedType === 'diya' ? t('saveDiya') : t('saveMila');
             }
           }
 
@@ -2588,11 +3066,11 @@
             const note = sheet.querySelector('#tf-note').value.trim();
 
             if (!pId) {
-              showToast('Please select a party');
+              showToast(t('toastSelectParty'));
               return;
             }
             if (!(amt > 0)) {
-              showToast('Enter a valid amount greater than 0');
+              showToast(t('toastValidAmount'));
               return;
             }
 
@@ -2603,7 +3081,7 @@
               tx.amount = amt;
               tx.date = date;
               tx.note = note;
-              showToast('Entry updated');
+              showToast(t('toastEntryUpdated'));
             } else {
               db.transactions.push({
                 id: uid('tx'),
@@ -2617,7 +3095,7 @@
               });
               const pObj = db.parties.find(x => x.id === pId);
               if (pObj) pObj.updatedAt = Date.now();
-              showToast((selectedType === 'diya' ? 'Diya ' : 'Mila ') + formatAmount(amt, selectedCurr) + ' saved');
+              showToast((selectedType === 'diya' ? t('diyaShort') : t('milaShort')) + ' ' + formatAmount(amt, selectedCurr) + ' ' + t('toastEntrySaved'));
             }
 
             db.settings.lastCurrency = selectedCurr;
@@ -2630,14 +3108,17 @@
           if (delBtn) {
             delBtn.onclick = function () {
               openConfirmModal({
-                title: 'Delete Transaction?',
-                message: 'Remove ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
-                confirmText: 'Delete Entry',
+                title: t('confirmDeleteTxTitle'),
+                message: t('confirmDeleteTxMsg', {
+                  type: tx.type === 'diya' ? t('diyaFull') : t('milaFull'),
+                  amt: formatAmount(tx.amount, tx.currency)
+                }),
+                confirmText: t('deleteEntry'),
                 danger: true,
                 onConfirm: function () {
                   db.transactions = db.transactions.filter(x => x.id !== tx.id);
                   saveData();
-                  showToast('Transaction deleted');
+                  showToast(t('toastEntryDeleted'));
                   render();
                 }
               });
@@ -2650,10 +3131,10 @@
     function openRatesModal() {
       openModal(
         '<div class="sheet-header">' +
-          '<h2 class="sheet-title">Exchange Rates</h2>' +
+          '<h2 class="sheet-title">' + escapeHtml(t('ratesTitle')) + '</h2>' +
           '<button type="button" class="icon-btn" id="m-close" aria-label="Close">' + ICONS.close + '</button>' +
         '</div>' +
-        '<p class="setting-desc">Used only for the Approx. Combined Total calculation. Individual currency balances always remain exact.</p>' +
+        '<p class="setting-desc">' + escapeHtml(t('ratesModalDesc')) + '</p>' +
         '<form id="rates-modal-form">' +
           '<div class="form-group">' +
             '<label class="form-label" for="rm-cdf">1 USD = ? CDF (FC)</label>' +
@@ -2664,8 +3145,8 @@
             '<input class="input num" id="rm-inr" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.INR) + '" />' +
           '</div>' +
           '<div class="form-row-2">' +
-            '<button type="button" class="btn btn-secondary" id="m-cancel">Cancel</button>' +
-            '<button type="submit" class="btn btn-primary">Save Rates</button>' +
+            '<button type="button" class="btn btn-secondary" id="m-cancel">' + escapeHtml(t('cancel')) + '</button>' +
+            '<button type="submit" class="btn btn-primary">' + escapeHtml(t('saveRatesShort')) + '</button>' +
           '</div>' +
         '</form>',
         sheet => {
@@ -2676,14 +3157,14 @@
             const cdf = parseFloat(sheet.querySelector('#rm-cdf').value);
             const inr = parseFloat(sheet.querySelector('#rm-inr').value);
             if (!(cdf > 0) || !(inr > 0)) {
-              showToast('Rates must be greater than 0');
+              showToast(t('toastRatesPositive'));
               return;
             }
             db.settings.rates.CDF = cdf;
             db.settings.rates.INR = inr;
             saveData();
             closeModal();
-            showToast('Exchange rates updated');
+            showToast(t('toastRatesUpdated'));
             render();
           };
         }
@@ -2714,7 +3195,7 @@
         { id: uid('tx'), partyId: p4.id, type: 'mila', currency: 'CDF', amount: 180000, date: isoOffset(4), note: 'Full payment received', createdAt: now - 4000 }
       ];
       saveData();
-      showToast('Sample Khata data loaded');
+      showToast(t('toastSampleLoaded'));
       render();
     }
 
@@ -2767,6 +3248,8 @@
     function renderTopBar() {
       const topbar = document.getElementById('topbar');
       const isDark = db.settings.theme === 'dark';
+      const lang = getLang();
+      const langBtn = '<button type="button" class="lang-btn" id="btn-lang-toggle" aria-label="Switch Language" title="English / Français">' + ICONS.globe + '<span>' + (lang === 'fr' ? 'FR' : 'EN') + '</span></button>';
       const themeBtn = '<button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle Light/Dark Mode" title="Toggle theme">' + (isDark ? ICONS.sun : ICONS.moon) + '</button>';
 
       if (ui.activePartyId) {
@@ -2782,12 +3265,13 @@
               '<div style="min-width:0">' +
                 '<div class="brand-title" style="font-size:16px">' + escapeHtml(party.name) + '</div>' +
                 '<div class="text-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
-                  escapeHtml(party.category) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') +
+                  escapeHtml(catLabel(party.category)) + (party.phone ? ' · ' + escapeHtml(party.phone) : '') +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<div class="topbar-actions">' +
-              '<button type="button" class="icon-btn" id="btn-edit-active-party" aria-label="Edit Party" title="Edit Party">' + ICONS.edit + '</button>' +
+              '<button type="button" class="icon-btn" id="btn-edit-active-party" aria-label="' + escapeHtml(t('editParty')) + '" title="' + escapeHtml(t('editParty')) + '">' + ICONS.edit + '</button>' +
+              langBtn +
               themeBtn +
             '</div>' +
           '</div>';
@@ -2795,24 +3279,25 @@
       }
 
       const tabs = [
-        { id: 'home', label: 'Dashboard' },
-        { id: 'parties', label: 'Parties' },
-        { id: 'history', label: 'Reports' },
-        { id: 'settings', label: 'Settings' }
+        { id: 'home', label: t('navDashboard') },
+        { id: 'parties', label: t('navParties') },
+        { id: 'history', label: t('navReports') },
+        { id: 'settings', label: t('navSettings') }
       ];
 
       topbar.innerHTML =
         '<div class="topbar-inner">' +
           '<div class="topbar-left">' +
-            '<span class="brand-title">HisabKhata</span>' +
+            '<span class="brand-title">' + APP_NAME + '</span>' +
           '</div>' +
           '<nav class="topbar-nav-desktop" aria-label="Primary navigation">' +
-            tabs.map(t =>
-              '<button type="button" class="desktop-nav-btn ' + (ui.tab === t.id ? 'active' : '') + '" data-nav="' + t.id + '">' + t.label + '</button>'
+            tabs.map(tb =>
+              '<button type="button" class="desktop-nav-btn ' + (ui.tab === tb.id ? 'active' : '') + '" data-nav="' + tb.id + '">' + escapeHtml(tb.label) + '</button>'
             ).join('') +
           '</nav>' +
           '<div class="topbar-actions">' +
-            (db.settings.pinEnabled ? '<button type="button" class="icon-btn" id="btn-lock-now" aria-label="Lock App" title="Lock App">' + ICONS.lock + '</button>' : '') +
+            langBtn +
+            (db.settings.pinEnabled ? '<button type="button" class="icon-btn" id="btn-lock-now" aria-label="' + escapeHtml(t('lockNow')) + '" title="' + escapeHtml(t('lockNow')) + '">' + ICONS.lock + '</button>' : '') +
             themeBtn +
           '</div>' +
         '</div>';
@@ -2827,8 +3312,8 @@
         floatLayer.innerHTML =
           '<div class="party-bottom-bar">' +
             '<div class="party-bottom-inner">' +
-              '<button type="button" class="party-cta diya" id="btn-party-diya">Maine Diya (-)<small>You Gave</small></button>' +
-              '<button type="button" class="party-cta mila" id="btn-party-mila">Mujhe Mila (+)<small>You Got</small></button>' +
+              '<button type="button" class="party-cta diya" id="btn-party-diya">' + escapeHtml(t('diyaFull')) + '<small>' + escapeHtml(t('diyaSub')) + '</small></button>' +
+              '<button type="button" class="party-cta mila" id="btn-party-mila">' + escapeHtml(t('milaFull')) + '<small>' + escapeHtml(t('milaSub')) + '</small></button>' +
             '</div>' +
           '</div>';
         return;
@@ -2836,23 +3321,23 @@
 
       nav.style.display = '';
       const items = [
-        { id: 'home', label: 'Home', icon: ICONS.home },
-        { id: 'parties', label: 'Parties', icon: ICONS.users },
-        { id: 'history', label: 'Reports', icon: ICONS.history },
-        { id: 'settings', label: 'Settings', icon: ICONS.settings }
+        { id: 'home', label: t('navHome'), icon: ICONS.home },
+        { id: 'parties', label: t('navParties'), icon: ICONS.users },
+        { id: 'history', label: t('navReports'), icon: ICONS.history },
+        { id: 'settings', label: t('navSettings'), icon: ICONS.settings }
       ];
       nav.innerHTML = '<div class="bottom-nav-grid">' +
         items.map(it =>
           '<button type="button" class="nav-item ' + (ui.tab === it.id ? 'active' : '') + '" data-nav="' + it.id + '">' +
-            it.icon + '<span>' + it.label + '</span>' +
+            it.icon + '<span>' + escapeHtml(it.label) + '</span>' +
           '</button>'
         ).join('') +
       '</div>';
 
       if (ui.tab !== 'settings') {
         floatLayer.innerHTML =
-          '<button type="button" class="fab" id="btn-fab-add" aria-label="Quick Entry">' +
-            ICONS.plus + '<span>Add Entry</span>' +
+          '<button type="button" class="fab" id="btn-fab-add" aria-label="' + escapeHtml(t('addEntry')) + '">' +
+            ICONS.plus + '<span>' + escapeHtml(t('addEntry')) + '</span>' +
           '</button>';
       } else {
         floatLayer.innerHTML = '';
@@ -2863,19 +3348,19 @@
       const activeCurrs = CURRENCIES.filter(c => bal[c] !== 0);
       let balHtml = '';
       if (activeCurrs.length === 0) {
-        balHtml = '<div class="bal-line"><span class="bal-amt num text-muted">0</span><span class="bal-tag text-muted">Settled</span></div>';
+        balHtml = '<div class="bal-line"><span class="bal-amt num text-muted">0</span><span class="bal-tag text-muted">' + escapeHtml(t('settled')) + '</span></div>';
       } else {
         balHtml = activeCurrs.map(c =>
           '<div class="bal-line">' +
             '<span class="bal-amt num ' + statusClass(bal[c]) + '">' + formatAmount(bal[c], c) + '</span>' +
-            '<span class="bal-tag ' + statusClass(bal[c]) + '">' + statusLabel(bal[c]) + '</span>' +
+            '<span class="bal-tag ' + statusClass(bal[c]) + '">' + escapeHtml(statusLabel(bal[c])) + '</span>' +
           '</div>'
         ).join('');
       }
 
-      const metaParts = [p.category];
+      const metaParts = [catLabel(p.category)];
       if (p.phone) metaParts.push(p.phone);
-      if (bal.txCount > 0) metaParts.push(bal.txCount + (bal.txCount === 1 ? ' entry' : ' entries'));
+      if (bal.txCount > 0) metaParts.push(bal.txCount + ' ' + (bal.txCount === 1 ? t('entry1') : t('entriesN')));
 
       return '<button type="button" class="party-card" data-open-party="' + escapeHtml(p.id) + '">' +
         '<div class="party-left">' +
@@ -2900,13 +3385,12 @@
         .slice(0, 6);
 
       const combNetCls = statusClass(combined.net);
-      const combNetText = combined.net > 0 ? 'Net Lena Hai (To Receive)' : (combined.net < 0 ? 'Net Dena Hai (To Pay)' : 'All Settled (0)');
+      const combNetText = combined.net > 0 ? t('netLenaFull') : (combined.net < 0 ? t('netDenaFull') : t('allSettled0'));
 
       main.innerHTML =
-        /* Approx Combined Total Hero */
         '<section class="hero-card">' +
           '<div class="hero-top">' +
-            '<span class="hero-label">Approx. Combined Total</span>' +
+            '<span class="hero-label">' + escapeHtml(t('approxCombined')) + '</span>' +
             '<div class="segmented" role="tablist" aria-label="Combined currency">' +
               CURRENCIES.map(c =>
                 '<button type="button" class="seg-btn ' + (combined.currency === c ? 'active' : '') + '" data-comb-curr="' + c + '">' + CURR_META[c].label + '</button>'
@@ -2915,70 +3399,68 @@
           '</div>' +
           '<div class="hero-net-row">' +
             '<div class="hero-net-value num ' + combNetCls + '">' + formatAmount(combined.net, combined.currency) + '</div>' +
-            '<div class="hero-net-status ' + combNetCls + '">' + combNetText + '</div>' +
+            '<div class="hero-net-status ' + combNetCls + '">' + escapeHtml(combNetText) + '</div>' +
           '</div>' +
           '<div class="hero-split">' +
             '<div>' +
-              '<div class="hero-stat-label">Approx. Lena Hai (To Receive)</div>' +
+              '<div class="hero-stat-label">' + escapeHtml(t('approxLena')) + '</div>' +
               '<div class="hero-stat-val num text-green">' + formatAmount(combined.lena, combined.currency) + '</div>' +
             '</div>' +
             '<div>' +
-              '<div class="hero-stat-label">Approx. Dena Hai (To Pay)</div>' +
+              '<div class="hero-stat-label">' + escapeHtml(t('approxDena')) + '</div>' +
               '<div class="hero-stat-val num text-red">' + formatAmount(combined.dena, combined.currency) + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="hero-rates-bar">' +
             '<span class="num">1 USD = ' + db.settings.rates.CDF.toLocaleString() + ' CDF · 1 USD = ' + db.settings.rates.INR + ' INR</span>' +
-            '<button type="button" class="text-link-btn" id="btn-home-edit-rates">Edit Rates</button>' +
+            '<button type="button" class="text-link-btn" id="btn-home-edit-rates">' + escapeHtml(t('editRates')) + '</button>' +
           '</div>' +
         '</section>' +
 
-        /* 3 Separate Currency Cards */
         '<section class="currency-grid" aria-label="Currency summaries">' +
           CURRENCIES.map(c => {
-            const t = totals[c];
+            const tot = totals[c];
             return '<button type="button" class="curr-card" data-jump-curr="' + c + '">' +
               '<div class="curr-card-head">' +
                 '<span class="curr-name">' + CURR_META[c].label + '</span>' +
                 '<div style="text-align:right">' +
-                  '<div class="curr-net num ' + statusClass(t.net) + '">' + formatAmount(t.net, c) + '</div>' +
-                  '<div class="' + statusClass(t.net) + '" style="font-size:11px;font-weight:600">' + (t.net === 0 ? 'Settled' : 'Net ' + statusLabel(t.net)) + '</div>' +
+                  '<div class="curr-net num ' + statusClass(tot.net) + '">' + formatAmount(tot.net, c) + '</div>' +
+                  '<div class="' + statusClass(tot.net) + '" style="font-size:11px;font-weight:600">' + escapeHtml(tot.net === 0 ? t('settled') : t('netPrefix') + statusLabel(tot.net)) + '</div>' +
                 '</div>' +
               '</div>' +
               '<div class="curr-card-rows">' +
                 '<div>' +
-                  '<div class="curr-metric-label">Lena Hai</div>' +
-                  '<div class="curr-metric-val num text-green">' + formatAmount(t.lena, c) + '</div>' +
+                  '<div class="curr-metric-label">' + escapeHtml(t('lenaHai')) + '</div>' +
+                  '<div class="curr-metric-val num text-green">' + formatAmount(tot.lena, c) + '</div>' +
                 '</div>' +
                 '<div>' +
-                  '<div class="curr-metric-label">Dena Hai</div>' +
-                  '<div class="curr-metric-val num text-red">' + formatAmount(t.dena, c) + '</div>' +
+                  '<div class="curr-metric-label">' + escapeHtml(t('denaHai')) + '</div>' +
+                  '<div class="curr-metric-val num text-red">' + formatAmount(tot.dena, c) + '</div>' +
                 '</div>' +
               '</div>' +
             '</button>';
           }).join('') +
         '</section>' +
 
-        /* Active Parties or First-Time Empty State */
         (db.parties.length === 0
           ? '<div class="empty-state" style="margin-top:20px">' +
               '<div style="color:var(--accent-text)">' + ICONS.users + '</div>' +
-              '<h2 class="empty-title">Your Multi-Currency Khata is Ready</h2>' +
-              '<p class="empty-sub">Add a customer, supplier, staff member, or friend to start tracking Lena Hai and Dena Hai across USD, CDF, and INR.</p>' +
+              '<h2 class="empty-title">' + escapeHtml(t('emptyHomeTitle')) + '</h2>' +
+              '<p class="empty-sub">' + escapeHtml(t('emptyHomeSub')) + '</p>' +
               '<div class="btn-row" style="justify-content:center">' +
-                '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' Add First Party</button>' +
-                '<button type="button" class="btn btn-secondary" id="btn-load-demo">Load Sample Data</button>' +
+                '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' ' + escapeHtml(t('addFirstParty')) + '</button>' +
+                '<button type="button" class="btn btn-secondary" id="btn-load-demo">' + escapeHtml(t('loadSample')) + '</button>' +
               '</div>' +
             '</div>'
           : '<div class="section-header">' +
-              '<h2 class="section-title">Active Balances (' + activeParties.length + ')</h2>' +
+              '<h2 class="section-title">' + escapeHtml(t('activeBalances')) + ' (' + activeParties.length + ')</h2>' +
               '<div style="display:flex;gap:4px">' +
-                '<button type="button" class="text-link-btn" id="btn-home-add-party">+ Party</button>' +
-                '<button type="button" class="text-link-btn" data-nav="parties">View All</button>' +
+                '<button type="button" class="text-link-btn" id="btn-home-add-party">' + escapeHtml(t('addPartyShort')) + '</button>' +
+                '<button type="button" class="text-link-btn" data-nav="parties">' + escapeHtml(t('viewAll')) + '</button>' +
               '</div>' +
             '</div>' +
             (activeParties.length === 0
-              ? '<div class="empty-state"><p class="empty-sub" style="margin-bottom:12px">All ' + db.parties.length + ' parties are currently settled (0).</p><button type="button" class="btn btn-primary btn-sm" id="btn-home-quick-entry">Add New Entry</button></div>'
+              ? '<div class="empty-state"><p class="empty-sub" style="margin-bottom:12px">' + escapeHtml(t('allSettledMsg', { n: db.parties.length })) + '</p><button type="button" class="btn btn-primary btn-sm" id="btn-home-quick-entry">' + escapeHtml(t('addNewEntry')) + '</button></div>'
               : '<div class="party-grid">' + activeParties.map(p => renderPartyCardHtml(p, partyBalMap[p.id])).join('') + '</div>'
             )
         );
@@ -3001,15 +3483,15 @@
           '<div class="search-row">' +
             '<div class="search-wrap">' +
               '<span class="search-icon">' + ICONS.search + '</span>' +
-              '<input class="input with-icon" id="party-search-input" type="search" placeholder="Search party name, phone, category..." value="' + escapeHtml(ui.partySearch) + '" />' +
+              '<input class="input with-icon" id="party-search-input" type="search" placeholder="' + escapeHtml(t('searchPartyPh')) + '" value="' + escapeHtml(ui.partySearch) + '" />' +
             '</div>' +
-            '<button type="button" class="btn btn-primary" id="btn-add-party-top">' + ICONS.plus + ' Party</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-add-party-top">' + ICONS.plus + ' ' + escapeHtml(t('partyBtn')) + '</button>' +
           '</div>' +
           '<div class="filter-scroll" role="tablist" aria-label="Filter parties">' +
-            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'all' ? 'active' : '') + '" data-pfilter="all">All (' + cAll + ')</button>' +
-            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'lena' ? 'active' : '') + '" data-pfilter="lena">Lena Hai (' + cLena + ')</button>' +
-            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'dena' ? 'active' : '') + '" data-pfilter="dena">Dena Hai (' + cDena + ')</button>' +
-            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'settled' ? 'active' : '') + '" data-pfilter="settled">Settled 0 (' + cSettled + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'all' ? 'active' : '') + '" data-pfilter="all">' + escapeHtml(t('filterAll')) + ' (' + cAll + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'lena' ? 'active' : '') + '" data-pfilter="lena">' + escapeHtml(t('lenaHai')) + ' (' + cLena + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'dena' ? 'active' : '') + '" data-pfilter="dena">' + escapeHtml(t('denaHai')) + ' (' + cDena + ')</button>' +
+            '<button type="button" class="filter-btn ' + (ui.partyFilter === 'settled' ? 'active' : '') + '" data-pfilter="settled">' + escapeHtml(t('filterSettled')) + ' (' + cSettled + ')</button>' +
           '</div>' +
         '</div>' +
         '<div id="party-list-container">' + renderPartyListBody(list, partyBalMap) + '</div>';
@@ -3018,9 +3500,9 @@
     function renderPartyListBody(list, partyBalMap) {
       if (list.length === 0) {
         return '<div class="empty-state">' +
-          '<h2 class="empty-title">' + (db.parties.length === 0 ? 'No parties added yet' : 'No matching parties') + '</h2>' +
-          '<p class="empty-sub">' + (db.parties.length === 0 ? 'Tap "+ Party" to create your first Khata account.' : 'Try changing your search or filter tab.') + '</p>' +
-          (db.parties.length === 0 ? '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' Add Party</button>' : '') +
+          '<h2 class="empty-title">' + escapeHtml(db.parties.length === 0 ? t('noPartiesYet') : t('noMatchingParties')) + '</h2>' +
+          '<p class="empty-sub">' + escapeHtml(db.parties.length === 0 ? t('tapAddPartyHint') : t('tryChangeFilter')) + '</p>' +
+          (db.parties.length === 0 ? '<button type="button" class="btn btn-primary" id="btn-empty-add-party">' + ICONS.plus + ' ' + escapeHtml(t('addParty')) + '</button>' : '') +
         '</div>';
       }
       return '<div class="party-grid">' + list.map(p => renderPartyCardHtml(p, partyBalMap[p.id])).join('') + '</div>';
@@ -3038,7 +3520,7 @@
       const allTxs = getPartyTransactionsWithRunning(party.id);
       const txs = ui.partyTxCurrFilter === 'ALL'
         ? allTxs
-        : allTxs.filter(t => t.currency === ui.partyTxCurrFilter);
+        : allTxs.filter(tx => tx.currency === ui.partyTxCurrFilter);
       const waHref = buildWhatsAppHref(party);
       const telHref = party.phone ? ('tel:' + party.phone.replace(/[^\d+]/g, '')) : '';
 
@@ -3049,52 +3531,52 @@
               '<div class="mini-bal-box">' +
                 '<div class="mini-bal-curr">' + CURR_META[c].label + '</div>' +
                 '<div class="mini-bal-val num ' + statusClass(bal[c]) + '">' + formatAmount(bal[c], c) + '</div>' +
-                '<div class="mini-bal-sub ' + statusClass(bal[c]) + '">' + statusLabel(bal[c]) + '</div>' +
+                '<div class="mini-bal-sub ' + statusClass(bal[c]) + '">' + escapeHtml(statusLabel(bal[c])) + '</div>' +
               '</div>'
             ).join('') +
           '</div>' +
           '<div class="quick-actions-strip">' +
-            '<a class="quick-action-btn" href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer">' + ICONS.whatsapp + ' WhatsApp</a>' +
-            '<button type="button" class="quick-action-btn" id="btn-copy-hisab">' + ICONS.copy + ' Copy Hisab</button>' +
-            (telHref ? '<a class="quick-action-btn" href="' + escapeHtml(telHref) + '">' + ICONS.phone + ' Call</a>' : '') +
-            '<button type="button" class="quick-action-btn" id="btn-print-party">' + ICONS.print + ' Print PDF</button>' +
+            '<a class="quick-action-btn" href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer">' + ICONS.whatsapp + ' ' + escapeHtml(t('whatsapp')) + '</a>' +
+            '<button type="button" class="quick-action-btn" id="btn-copy-hisab">' + ICONS.copy + ' ' + escapeHtml(t('copyHisab')) + '</button>' +
+            (telHref ? '<a class="quick-action-btn" href="' + escapeHtml(telHref) + '">' + ICONS.phone + ' ' + escapeHtml(t('call')) + '</a>' : '') +
+            '<button type="button" class="quick-action-btn" id="btn-print-party">' + ICONS.print + ' ' + escapeHtml(t('printPdf')) + '</button>' +
           '</div>' +
         '</section>' +
 
         '<div class="section-header" style="margin-top:10px">' +
-          '<h2 class="section-title">Entries (' + txs.length + ')</h2>' +
+          '<h2 class="section-title">' + escapeHtml(t('entriesTitle')) + ' (' + txs.length + ')</h2>' +
           '<div class="segmented" role="tablist" aria-label="Filter party transactions by currency">' +
             ['ALL', ...CURRENCIES].map(c =>
-              '<button type="button" class="seg-btn ' + (ui.partyTxCurrFilter === c ? 'active' : '') + '" data-ptx-curr="' + c + '">' + (c === 'ALL' ? 'All' : c) + '</button>'
+              '<button type="button" class="seg-btn ' + (ui.partyTxCurrFilter === c ? 'active' : '') + '" data-ptx-curr="' + c + '">' + escapeHtml(c === 'ALL' ? t('filterAll') : c) + '</button>'
             ).join('') +
           '</div>' +
         '</div>' +
 
         (txs.length === 0
           ? '<div class="empty-state">' +
-              '<h2 class="empty-title">No transactions yet</h2>' +
-              '<p class="empty-sub">Tap <strong>Maine Diya (-)</strong> or <strong>Mujhe Mila (+)</strong> below to record your first entry with ' + escapeHtml(party.name) + '.</p>' +
+              '<h2 class="empty-title">' + escapeHtml(t('noTxYet')) + '</h2>' +
+              '<p class="empty-sub">' + t('partyEmptyHint', { name: escapeHtml(party.name) }) + '</p>' +
             '</div>'
           : '<div class="tx-list">' +
-              txs.map(t => {
-                const isDiya = t.type === 'diya';
+              txs.map(tx => {
+                const isDiya = tx.type === 'diya';
                 return '<div class="tx-row">' +
                   '<div class="tx-main">' +
                     '<div class="tx-top-line">' +
-                      '<span class="tx-title ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? 'Maine Diya (-)' : 'Mujhe Mila (+)') + '</span>' +
-                      '<span class="text-muted" style="font-size:12px">· ' + t.currency + '</span>' +
+                      '<span class="tx-title ' + (isDiya ? 'text-red' : 'text-green') + '">' + escapeHtml(isDiya ? t('diyaFull') : t('milaFull')) + '</span>' +
+                      '<span class="text-muted" style="font-size:12px">· ' + tx.currency + '</span>' +
                     '</div>' +
-                    (t.note ? '<div class="tx-note">' + escapeHtml(t.note) + '</div>' : '') +
-                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(t.date)) + '</div>' +
+                    (tx.note ? '<div class="tx-note">' + escapeHtml(tx.note) + '</div>' : '') +
+                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(tx.date)) + '</div>' +
                   '</div>' +
                   '<div class="tx-right">' +
                     '<div class="tx-amount-col">' +
-                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(t.amount, t.currency) + '</div>' +
-                      '<div class="tx-running num">Bal: ' + formatAmount(t.runningBalance, t.currency) + ' ' + statusLabel(t.runningBalance) + '</div>' +
+                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(tx.amount, tx.currency) + '</div>' +
+                      '<div class="tx-running num">' + escapeHtml(t('balPrefix')) + formatAmount(tx.runningBalance, tx.currency) + ' ' + escapeHtml(statusLabel(tx.runningBalance)) + '</div>' +
                     '</div>' +
                     '<div class="tx-row-actions">' +
-                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(t.id) + '" aria-label="Edit Entry">' + ICONS.edit + '</button>' +
-                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(t.id) + '" aria-label="Delete Entry">' + ICONS.trash + '</button>' +
+                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(tx.id) + '" aria-label="' + escapeHtml(t('editEntry')) + '">' + ICONS.edit + '</button>' +
+                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(tx.id) + '" aria-label="' + escapeHtml(t('deleteEntry')) + '">' + ICONS.trash + '</button>' +
                     '</div>' +
                   '</div>' +
                 '</div>';
@@ -3109,67 +3591,51 @@
       const partyMap = {};
       db.parties.forEach(p => { partyMap[p.id] = p; });
 
-      // Calculate filtered totals per currency
-      const sumByCurr = {
-        USD: { diya: 0, mila: 0 },
-        CDF: { diya: 0, mila: 0 },
-        INR: { diya: 0, mila: 0 }
-      };
-      txs.forEach(t => {
-        const c = toCents(t.amount);
-        if (t.type === 'diya') sumByCurr[t.currency].diya += c;
-        else sumByCurr[t.currency].mila += c;
-      });
-      const shownCurrs = ui.histCurrency === 'ALL' ? CURRENCIES : [ui.histCurrency];
-
       const hasFilters = ui.histSearch || ui.histCurrency !== 'ALL' || ui.histType !== 'ALL' || ui.histFrom || ui.histTo;
 
       main.innerHTML =
-        /* Printable Statement Card */
         '<section class="card" style="margin-bottom:14px">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
             '<div>' +
-              '<div style="font-size:15px;font-weight:700">Printable / PDF Statement</div>' +
-              '<div class="text-muted" style="font-size:12px">Generate a clean A4 summary for any party or overall Khata</div>' +
+              '<div style="font-size:15px;font-weight:700">' + escapeHtml(t('printableTitle')) + '</div>' +
+              '<div class="text-muted" style="font-size:12px">' + escapeHtml(t('printableSub')) + '</div>' +
             '</div>' +
             '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:220px">' +
               '<select class="select" id="report-scope-select" style="max-width:230px;min-height:40px">' +
-                '<option value="OVERALL" ' + (ui.reportScope === 'OVERALL' ? 'selected' : '') + '>Overall Summary (All Parties)</option>' +
+                '<option value="OVERALL" ' + (ui.reportScope === 'OVERALL' ? 'selected' : '') + '>' + escapeHtml(t('overallSummary')) + '</option>' +
                 db.parties.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p =>
                   '<option value="' + escapeHtml(p.id) + '" ' + (ui.reportScope === p.id ? 'selected' : '') + '>' + escapeHtml(p.name) + '</option>'
                 ).join('') +
               '</select>' +
-              '<button type="button" class="btn btn-primary btn-sm" id="btn-print-report" style="min-height:40px">' + ICONS.print + ' Print / PDF</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-print-report" style="min-height:40px">' + ICONS.print + ' ' + escapeHtml(t('printPdfSlash')) + '</button>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
-        /* Filters */
         '<section class="card reports-filters">' +
           '<div class="search-wrap">' +
             '<span class="search-icon">' + ICONS.search + '</span>' +
-            '<input class="input with-icon" id="hist-search-input" type="search" placeholder="Search party name or note..." value="' + escapeHtml(ui.histSearch) + '" />' +
+            '<input class="input with-icon" id="hist-search-input" type="search" placeholder="' + escapeHtml(t('searchHistPh')) + '" value="' + escapeHtml(ui.histSearch) + '" />' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">' +
             '<div class="filter-scroll">' +
               ['ALL', ...CURRENCIES].map(c =>
-                '<button type="button" class="filter-btn ' + (ui.histCurrency === c ? 'active' : '') + '" data-hcurr="' + c + '">' + (c === 'ALL' ? 'All Currencies' : CURR_META[c].label) + '</button>'
+                '<button type="button" class="filter-btn ' + (ui.histCurrency === c ? 'active' : '') + '" data-hcurr="' + c + '">' + escapeHtml(c === 'ALL' ? t('allCurrencies') : CURR_META[c].label) + '</button>'
               ).join('') +
             '</div>' +
             '<div class="filter-scroll">' +
-              '<button type="button" class="filter-btn ' + (ui.histType === 'ALL' ? 'active' : '') + '" data-htype="ALL">All Types</button>' +
-              '<button type="button" class="filter-btn ' + (ui.histType === 'diya' ? 'active' : '') + '" data-htype="diya">Diya (-)</button>' +
-              '<button type="button" class="filter-btn ' + (ui.histType === 'mila' ? 'active' : '') + '" data-htype="mila">Mila (+)</button>' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'ALL' ? 'active' : '') + '" data-htype="ALL">' + escapeHtml(t('allTypes')) + '</button>' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'diya' ? 'active' : '') + '" data-htype="diya">' + escapeHtml(t('diyaShort')) + '</button>' +
+              '<button type="button" class="filter-btn ' + (ui.histType === 'mila' ? 'active' : '') + '" data-htype="mila">' + escapeHtml(t('milaShort')) + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="date-range-row">' +
-            '<div><label class="form-label" for="hist-from" style="font-size:12px">From Date</label><input class="input" id="hist-from" type="date" value="' + escapeHtml(ui.histFrom) + '" /></div>' +
-            '<div><label class="form-label" for="hist-to" style="font-size:12px">To Date</label><input class="input" id="hist-to" type="date" value="' + escapeHtml(ui.histTo) + '" /></div>' +
+            '<div><label class="form-label" for="hist-from" style="font-size:12px">' + escapeHtml(t('fromDate')) + '</label><input class="input" id="hist-from" type="date" value="' + escapeHtml(ui.histFrom) + '" /></div>' +
+            '<div><label class="form-label" for="hist-to" style="font-size:12px">' + escapeHtml(t('toDate')) + '</label><input class="input" id="hist-to" type="date" value="' + escapeHtml(ui.histTo) + '" /></div>' +
           '</div>' +
-          (hasFilters ? '<div><button type="button" class="text-link-btn" id="btn-clear-hist-filters">Clear All Filters</button></div>' : '') +
+          (hasFilters ? '<div><button type="button" class="text-link-btn" id="btn-clear-hist-filters">' + escapeHtml(t('clearFilters')) + '</button></div>' : '') +
         '</section>' +
 
-        /* Filtered Summary & Transactions Container */
         '<div id="hist-results-container">' + renderHistoryResultsBody(txs, partyMap) + '</div>';
     }
 
@@ -3179,10 +3645,10 @@
         CDF: { diya: 0, mila: 0 },
         INR: { diya: 0, mila: 0 }
       };
-      txs.forEach(t => {
-        const c = toCents(t.amount);
-        if (t.type === 'diya') sumByCurr[t.currency].diya += c;
-        else sumByCurr[t.currency].mila += c;
+      txs.forEach(tx => {
+        const c = toCents(tx.amount);
+        if (tx.type === 'diya') sumByCurr[tx.currency].diya += c;
+        else sumByCurr[tx.currency].mila += c;
       });
       const shownCurrs = ui.histCurrency === 'ALL' ? CURRENCIES : [ui.histCurrency];
 
@@ -3191,39 +3657,39 @@
             const d = fromCents(sumByCurr[c].diya);
             const m = fromCents(sumByCurr[c].mila);
             return '<div class="summary-box">' +
-              '<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + CURR_META[c].label + ' (Filtered)</div>' +
-              '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span class="text-secondary">Diya (-)</span><strong class="num text-red">' + formatAmount(d, c) + '</strong></div>' +
-              '<div style="display:flex;justify-content:space-between;font-size:13px"><span class="text-secondary">Mila (+)</span><strong class="num text-green">' + formatAmount(m, c) + '</strong></div>' +
+              '<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + CURR_META[c].label + ' ' + escapeHtml(t('filteredTag')) + '</div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span class="text-secondary">' + escapeHtml(t('diyaShort')) + '</span><strong class="num text-red">' + formatAmount(d, c) + '</strong></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:13px"><span class="text-secondary">' + escapeHtml(t('milaShort')) + '</span><strong class="num text-green">' + formatAmount(m, c) + '</strong></div>' +
             '</div>';
           }).join('') +
         '</div>' +
 
         '<div class="section-header" style="margin-top:8px">' +
-          '<h2 class="section-title">All Transactions (' + txs.length + ')</h2>' +
+          '<h2 class="section-title">' + escapeHtml(t('allTransactions')) + ' (' + txs.length + ')</h2>' +
         '</div>' +
 
         (txs.length === 0
-          ? '<div class="empty-state"><h2 class="empty-title">No transactions found</h2><p class="empty-sub">Adjust your filters or tap "+ Add Entry" to record a transaction.</p></div>'
+          ? '<div class="empty-state"><h2 class="empty-title">' + escapeHtml(t('noTxFound')) + '</h2><p class="empty-sub">' + escapeHtml(t('adjustFiltersHint')) + '</p></div>'
           : '<div class="tx-list">' +
-              txs.map(t => {
-                const p = partyMap[t.partyId];
-                const isDiya = t.type === 'diya';
+              txs.map(tx => {
+                const p = partyMap[tx.partyId];
+                const isDiya = tx.type === 'diya';
                 return '<div class="tx-row">' +
                   '<div class="tx-main">' +
                     '<div class="tx-top-line">' +
-                      '<button type="button" class="tx-title" style="text-align:left" data-open-party="' + escapeHtml(t.partyId) + '">' + escapeHtml(p ? p.name : 'Unknown Party') + '</button>' +
-                      '<span class="text-muted" style="font-size:12px">· ' + (isDiya ? 'Diya (-)' : 'Mila (+)') + ' · ' + t.currency + '</span>' +
+                      '<button type="button" class="tx-title" style="text-align:left" data-open-party="' + escapeHtml(tx.partyId) + '">' + escapeHtml(p ? p.name : t('unknownParty')) + '</button>' +
+                      '<span class="text-muted" style="font-size:12px">· ' + escapeHtml(isDiya ? t('diyaShort') : t('milaShort')) + ' · ' + tx.currency + '</span>' +
                     '</div>' +
-                    (t.note ? '<div class="tx-note">' + escapeHtml(t.note) + '</div>' : '') +
-                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(t.date)) + '</div>' +
+                    (tx.note ? '<div class="tx-note">' + escapeHtml(tx.note) + '</div>' : '') +
+                    '<div class="tx-meta num">' + escapeHtml(formatDateShort(tx.date)) + '</div>' +
                   '</div>' +
                   '<div class="tx-right">' +
                     '<div class="tx-amount-col">' +
-                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(t.amount, t.currency) + '</div>' +
+                      '<div class="tx-amount num ' + (isDiya ? 'text-red' : 'text-green') + '">' + (isDiya ? '-' : '+') + formatAmount(tx.amount, tx.currency) + '</div>' +
                     '</div>' +
                     '<div class="tx-row-actions">' +
-                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(t.id) + '" aria-label="Edit Entry">' + ICONS.edit + '</button>' +
-                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(t.id) + '" aria-label="Delete Entry">' + ICONS.trash + '</button>' +
+                      '<button type="button" class="icon-btn" data-edit-tx="' + escapeHtml(tx.id) + '" aria-label="' + escapeHtml(t('editEntry')) + '">' + ICONS.edit + '</button>' +
+                      '<button type="button" class="icon-btn danger" data-del-tx="' + escapeHtml(tx.id) + '" aria-label="' + escapeHtml(t('deleteEntry')) + '">' + ICONS.trash + '</button>' +
                     '</div>' +
                   '</div>' +
                 '</div>';
@@ -3235,13 +3701,13 @@
     function renderSettings(main) {
       const isDark = db.settings.theme === 'dark';
       const pinOn = db.settings.pinEnabled;
+      const lang = getLang();
 
       main.innerHTML =
         '<div class="settings-grid">' +
-          /* Exchange Rates */
           '<section class="setting-card">' +
-            '<h3>Currency Exchange Rates</h3>' +
-            '<p class="setting-desc">Set rates used for the Approx. Combined Total card on the Dashboard.</p>' +
+            '<h3>' + escapeHtml(t('ratesTitle')) + '</h3>' +
+            '<p class="setting-desc">' + escapeHtml(t('ratesDesc')) + '</p>' +
             '<form id="settings-rates-form">' +
               '<div class="form-row-2">' +
                 '<div class="form-group">' +
@@ -3253,61 +3719,65 @@
                   '<input class="input num" id="sr-inr" type="number" step="any" min="0.01" required value="' + escapeHtml(db.settings.rates.INR) + '" />' +
                 '</div>' +
               '</div>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Save Exchange Rates</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">' + escapeHtml(t('saveRates')) + '</button>' +
             '</form>' +
           '</section>' +
 
-          /* Appearance & Security */
           '<section class="setting-card">' +
-            '<h3>Appearance & Security</h3>' +
-            '<p class="setting-desc">Switch Light/Dark theme or protect your Khata with an offline 4-digit PIN.</p>' +
+            '<h3>' + escapeHtml(t('appearanceTitle')) + '</h3>' +
+            '<p class="setting-desc">' + escapeHtml(t('appearanceDesc')) + '</p>' +
             '<div class="switch-row" style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px">' +
-              '<div><div style="font-weight:600;font-size:14px">Dark Mode</div><div class="text-muted" style="font-size:12px">Easier on eyes in low light</div></div>' +
+              '<div><div style="font-weight:600;font-size:14px">' + escapeHtml(t('languageLabel')) + '</div><div class="text-muted" style="font-size:12px">' + escapeHtml(t('languageDesc')) + '</div></div>' +
+              '<div class="segmented" role="tablist" aria-label="Language">' +
+                '<button type="button" class="seg-btn ' + (lang === 'en' ? 'active' : '') + '" data-set-lang="en">English</button>' +
+                '<button type="button" class="seg-btn ' + (lang === 'fr' ? 'active' : '') + '" data-set-lang="fr">Français</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="switch-row" style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px">' +
+              '<div><div style="font-weight:600;font-size:14px">' + escapeHtml(t('darkMode')) + '</div><div class="text-muted" style="font-size:12px">' + escapeHtml(t('darkModeDesc')) + '</div></div>' +
               '<button type="button" class="toggle-switch ' + (isDark ? 'on' : '') + '" id="set-theme-switch" role="switch" aria-checked="' + isDark + '" aria-label="Dark Mode"><span class="toggle-knob"></span></button>' +
             '</div>' +
             '<div class="switch-row">' +
-              '<div><div style="font-weight:600;font-size:14px">4-Digit PIN Lock</div><div class="text-muted" style="font-size:12px">' + (pinOn ? 'Enabled · App asks for PIN on open' : 'Disabled · Anyone with phone can open') + '</div></div>' +
+              '<div><div style="font-weight:600;font-size:14px">' + escapeHtml(t('pinLock')) + '</div><div class="text-muted" style="font-size:12px">' + escapeHtml(pinOn ? t('pinEnabledDesc') : t('pinDisabledDesc')) + '</div></div>' +
               '<button type="button" class="toggle-switch ' + (pinOn ? 'on' : '') + '" id="set-pin-switch" role="switch" aria-checked="' + pinOn + '" aria-label="4-Digit PIN Lock"><span class="toggle-knob"></span></button>' +
             '</div>' +
             (pinOn
               ? '<div class="btn-row" style="margin-top:12px">' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-change-pin">Change PIN</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-settings-lock-now">' + ICONS.lock + ' Lock Now</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-change-pin">' + escapeHtml(t('changePin')) + '</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-settings-lock-now">' + ICONS.lock + ' ' + escapeHtml(t('lockNow')) + '</button>' +
                 '</div>'
               : ''
             ) +
           '</section>' +
 
-          /* Backup & Restore (APK-Safe) */
           '<section class="setting-card" style="grid-column:1 / -1">' +
-            '<h3>Backup, Restore & Export (APK-Safe)</h3>' +
-            '<p class="setting-desc">All data is stored offline on this device (' + db.parties.length + ' parties, ' + db.transactions.length + ' entries). Export files or use Copy/Paste Backup if Android WebView blocks downloads.</p>' +
+            '<h3>' + escapeHtml(t('backupTitle')) + '</h3>' +
+            '<p class="setting-desc">' + escapeHtml(t('backupDesc', { p: db.parties.length, t: db.transactions.length })) + '</p>' +
 
             '<div class="btn-row" style="margin-bottom:16px">' +
-              '<button type="button" class="btn btn-primary btn-sm" id="btn-export-json">' + ICONS.download + ' Export JSON File</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="btn-import-json-trigger">' + ICONS.upload + ' Import JSON File</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-export-json">' + ICONS.download + ' ' + escapeHtml(t('exportJson')) + '</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-import-json-trigger">' + ICONS.upload + ' ' + escapeHtml(t('importJson')) + '</button>' +
               '<input type="file" id="input-import-json" accept=".json,application/json" style="display:none" />' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">' + ICONS.download + ' Export CSV (Excel)</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-csv">' + ICONS.copy + ' Copy CSV Text</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">' + ICONS.download + ' ' + escapeHtml(t('exportCsv')) + '</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-csv">' + ICONS.copy + ' ' + escapeHtml(t('copyCsv')) + '</button>' +
             '</div>' +
 
             '<div style="padding-top:14px;border-top:1px solid var(--border)">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-                '<label class="form-label" for="backup-json-box" style="margin:0">Copy / Paste JSON Backup (WebView Fallback)</label>' +
-                '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json-backup">' + ICONS.copy + ' Copy Full JSON</button>' +
+                '<label class="form-label" for="backup-json-box" style="margin:0">' + escapeHtml(t('copyPasteLabel')) + '</label>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json-backup">' + ICONS.copy + ' ' + escapeHtml(t('copyFullJson')) + '</button>' +
               '</div>' +
-              '<textarea class="textarea" id="backup-json-box" placeholder="Paste your saved HisabKhata JSON backup here to restore..."></textarea>' +
+              '<textarea class="textarea" id="backup-json-box" placeholder="' + escapeHtml(t('pasteJsonPh')) + '"></textarea>' +
               '<div class="btn-row" style="margin-top:8px">' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btn-paste-restore-json">Restore From Pasted JSON</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btn-paste-restore-json">' + escapeHtml(t('restorePasted')) + '</button>' +
               '</div>' +
             '</div>' +
           '</section>' +
 
-          /* Danger Zone */
           '<section class="setting-card" style="grid-column:1 / -1">' +
-            '<h3>Reset All Data</h3>' +
-            '<p class="setting-desc">Permanently erase all parties, transactions, and custom rates from this device. Export a backup first.</p>' +
-            '<button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all">' + ICONS.trash + ' Reset All Data</button>' +
+            '<h3>' + escapeHtml(t('resetTitle')) + '</h3>' +
+            '<p class="setting-desc">' + escapeHtml(t('resetDesc')) + '</p>' +
+            '<button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all">' + ICONS.trash + ' ' + escapeHtml(t('resetTitle')) + '</button>' +
           '</section>' +
         '</div>';
     }
@@ -3316,6 +3786,7 @@
        MAIN RENDER & EVENT BINDING
     ============================================================ */
     function render() {
+      document.documentElement.lang = getLang();
       applyTheme();
       renderTopBar();
       renderBottomNavAndFab();
@@ -3333,6 +3804,13 @@
         renderSettings(main);
       }
 
+      if (!ui.activePartyId) {
+        const footer = document.createElement('footer');
+        footer.className = 'app-footer no-print';
+        footer.innerHTML = '<strong>' + APP_NAME + '</strong> · ' + POWERED_BY;
+        main.appendChild(footer);
+      }
+
       bindViewEvents();
     }
 
@@ -3341,25 +3819,25 @@
       try {
         parsed = JSON.parse(rawText);
       } catch (e) {
-        showToast('Invalid JSON format. Check your backup text.');
+        showToast(t('toastInvalidJson'));
         return;
       }
       if (!parsed || !Array.isArray(parsed.parties) || !Array.isArray(parsed.transactions)) {
-        showToast('Backup is missing parties or transactions data.');
+        showToast(t('toastMissingData'));
         return;
       }
       const clean = sanitizeImportData(parsed);
       openConfirmModal({
-        title: 'Restore Backup?',
-        message: 'This will replace your current Khata with ' + clean.parties.length + ' parties and ' + clean.transactions.length + ' transactions from the backup.',
-        confirmText: 'Restore Now',
+        title: t('confirmRestoreTitle'),
+        message: t('confirmRestoreMsg', { p: clean.parties.length, t: clean.transactions.length }),
+        confirmText: t('restoreNow'),
         danger: false,
         onConfirm: function () {
           db = clean;
           ui.activePartyId = null;
           ui.unlocked = true;
           saveData();
-          showToast('Backup restored (' + db.parties.length + ' parties)');
+          showToast(t('toastRestored', { n: db.parties.length }));
           render();
         }
       });
@@ -3367,6 +3845,9 @@
 
     function bindViewEvents() {
       // Topbar
+      const langBtn = document.getElementById('btn-lang-toggle');
+      if (langBtn) langBtn.onclick = toggleLanguage;
+
       const themeBtn = document.getElementById('btn-theme-toggle');
       if (themeBtn) themeBtn.onclick = toggleTheme;
 
@@ -3487,7 +3968,7 @@
       if (copyHisabBtn) {
         copyHisabBtn.onclick = function () {
           const p = db.parties.find(x => x.id === ui.activePartyId);
-          if (p) copyTextOfflineSafe(buildPartyHisabText(p), 'Hisab summary copied!');
+          if (p) copyTextOfflineSafe(buildPartyHisabText(p), t('toastHisabCopied'));
         };
       }
 
@@ -3516,14 +3997,17 @@
           const tx = db.transactions.find(x => x.id === btn.getAttribute('data-del-tx'));
           if (!tx) return;
           openConfirmModal({
-            title: 'Delete Entry?',
-            message: 'Permanently delete ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
-            confirmText: 'Delete',
+            title: t('confirmDeleteTxTitle'),
+            message: t('confirmDeleteTxMsg', {
+              type: tx.type === 'diya' ? t('diyaFull') : t('milaFull'),
+              amt: formatAmount(tx.amount, tx.currency)
+            }),
+            confirmText: t('deleteBtn'),
             danger: true,
             onConfirm: function () {
               db.transactions = db.transactions.filter(x => x.id !== tx.id);
               saveData();
-              showToast('Entry deleted');
+              showToast(t('toastEntryDeleted'));
               render();
             }
           });
@@ -3578,6 +4062,10 @@
       }
 
       // Settings tab bindings
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.onclick = function () { setLanguage(btn.getAttribute('data-set-lang')); };
+      });
+
       const ratesForm = document.getElementById('settings-rates-form');
       if (ratesForm) {
         ratesForm.onsubmit = function (e) {
@@ -3585,13 +4073,13 @@
           const cdf = parseFloat(document.getElementById('sr-cdf').value);
           const inr = parseFloat(document.getElementById('sr-inr').value);
           if (!(cdf > 0) || !(inr > 0)) {
-            showToast('Rates must be greater than 0');
+            showToast(t('toastRatesPositive'));
             return;
           }
           db.settings.rates.CDF = cdf;
           db.settings.rates.INR = inr;
           saveData();
-          showToast('Exchange rates saved');
+          showToast(t('toastRatesUpdated'));
           render();
         };
       }
@@ -3607,7 +4095,7 @@
               db.settings.pinEnabled = false;
               db.settings.pinHash = '';
               saveData();
-              showToast('PIN lock disabled');
+              showToast(t('pinDisabledToast'));
               render();
             });
           } else {
@@ -3636,7 +4124,7 @@
       const expJsonBtn = document.getElementById('btn-export-json');
       if (expJsonBtn) {
         expJsonBtn.onclick = function () {
-          const fname = 'hisabkhata-backup-' + formatDateOnly(nowLocalInput()) + '.json';
+          const fname = 'syed-cashbooks-backup-' + formatDateOnly(nowLocalInput()) + '.json';
           triggerDownload(fname, JSON.stringify(db, null, 2), 'application/json');
         };
       }
@@ -3650,7 +4138,7 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = function () { handleJsonRestoreText(String(reader.result || '')); };
-          reader.onerror = function () { showToast('Failed to read selected file.'); };
+          reader.onerror = function () { showToast(t('toastFileReadFail')); };
           reader.readAsText(file);
           impInput.value = '';
         };
@@ -3659,7 +4147,7 @@
       const expCsvBtn = document.getElementById('btn-export-csv');
       if (expCsvBtn) {
         expCsvBtn.onclick = function () {
-          const fname = 'hisabkhata-transactions-' + formatDateOnly(nowLocalInput()) + '.csv';
+          const fname = 'syed-cashbooks-transactions-' + formatDateOnly(nowLocalInput()) + '.csv';
           triggerDownload(fname, buildCsvContent(), 'text/csv;charset=utf-8');
         };
       }
@@ -3667,7 +4155,7 @@
       const copyCsvBtn = document.getElementById('btn-copy-csv');
       if (copyCsvBtn) {
         copyCsvBtn.onclick = function () {
-          copyTextOfflineSafe(buildCsvContent(), 'CSV copied! Paste into Excel or Notes.');
+          copyTextOfflineSafe(buildCsvContent(), t('toastCsvCopied'));
         };
       }
 
@@ -3677,7 +4165,7 @@
           const text = JSON.stringify(db);
           const box = document.getElementById('backup-json-box');
           if (box) box.value = text;
-          copyTextOfflineSafe(text, 'Full JSON backup copied!');
+          copyTextOfflineSafe(text, t('toastJsonCopied'));
         };
       }
 
@@ -3687,7 +4175,7 @@
           const box = document.getElementById('backup-json-box');
           const txt = box ? box.value.trim() : '';
           if (!txt) {
-            showToast('Please paste your JSON backup into the text box first.');
+            showToast(t('toastPasteFirst'));
             return;
           }
           handleJsonRestoreText(txt);
@@ -3698,23 +4186,25 @@
       if (resetAllBtn) {
         resetAllBtn.onclick = function () {
           openConfirmModal({
-            title: 'Reset All Data? (Step 1 of 2)',
-            message: 'This will erase all ' + db.parties.length + ' parties and ' + db.transactions.length + ' transactions stored on this device.',
-            confirmText: 'Continue',
+            title: t('resetStep1Title'),
+            message: t('resetStep1Msg', { p: db.parties.length, t: db.transactions.length }),
+            confirmText: t('continueBtn'),
             danger: true,
             doubleConfirm: true,
-            secondTitle: 'Final Warning (Step 2 of 2)',
-            secondMessage: 'Are you 100% sure? Unless you exported a JSON backup, this data cannot be recovered.',
-            secondConfirmText: 'Erase Everything',
+            secondTitle: t('resetStep2Title'),
+            secondMessage: t('resetStep2Msg'),
+            secondConfirmText: t('eraseEverything'),
             onConfirm: function () {
               const keepTheme = db.settings.theme;
+              const keepLang = db.settings.lang;
               db = defaultData();
               db.settings.theme = keepTheme;
+              db.settings.lang = keepLang;
               ui.activePartyId = null;
               ui.tab = 'home';
               ui.unlocked = true;
               saveData();
-              showToast('All data has been reset');
+              showToast(t('toastAllReset'));
               render();
             }
           });
@@ -3742,14 +4232,17 @@
           const tx = db.transactions.find(x => x.id === btn.getAttribute('data-del-tx'));
           if (!tx) return;
           openConfirmModal({
-            title: 'Delete Entry?',
-            message: 'Permanently delete ' + (tx.type === 'diya' ? 'Maine Diya' : 'Mujhe Mila') + ' of ' + formatAmount(tx.amount, tx.currency) + '?',
-            confirmText: 'Delete',
+            title: t('confirmDeleteTxTitle'),
+            message: t('confirmDeleteTxMsg', {
+              type: tx.type === 'diya' ? t('diyaFull') : t('milaFull'),
+              amt: formatAmount(tx.amount, tx.currency)
+            }),
+            confirmText: t('deleteBtn'),
             danger: true,
             onConfirm: function () {
               db.transactions = db.transactions.filter(x => x.id !== tx.id);
               saveData();
-              showToast('Entry deleted');
+              showToast(t('toastEntryDeleted'));
               render();
             }
           });

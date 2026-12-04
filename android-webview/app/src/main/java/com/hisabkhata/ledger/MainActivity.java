@@ -147,8 +147,8 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
                 if (printManager != null) {
-                    PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("HisabKhata-Statement");
-                    printManager.print("HisabKhata Statement", adapter, new PrintAttributes.Builder().build());
+                    PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("Syed-CashBooks-Statement");
+                    printManager.print("Syed CashBooks Statement", adapter, new PrintAttributes.Builder().build());
                 }
             });
         }

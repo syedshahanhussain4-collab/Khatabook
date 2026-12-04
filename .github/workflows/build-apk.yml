@@ -32,8 +32,8 @@ jobs:
         working-directory: android-webview
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload HisabKhata APK
+      - name: Upload Syed CashBooks APK
         uses: actions/upload-artifact@v4
         with:
-          name: HisabKhata-APK
+          name: SyedCashBooks-APK
           path: android-webview/app/build/outputs/apk/debug/app-debug.apk
