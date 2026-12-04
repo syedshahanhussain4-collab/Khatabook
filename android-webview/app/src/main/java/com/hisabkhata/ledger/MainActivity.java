@@ -1,6 +1,7 @@
 package com.hisabkhata.ledger;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -18,29 +19,12 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
-import androidx.activity.OnBackPressedCallback;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends Activity {
 
-public class MainActivity extends AppCompatActivity {
+    private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
-
-    private final ActivityResultLauncher<Intent> fileChooserLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (filePathCallback == null) return;
-                Uri[] results = null;
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    Uri dataUri = result.getData().getData();
-                    if (dataUri != null) {
-                        results = new Uri[]{dataUri};
-                    }
-                }
-                filePathCallback.onReceiveValue(results);
-                filePathCallback = null;
-            });
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -83,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                // Bridge window.print() to Android's native PrintManager so PDF export works cleanly
                 view.evaluateJavascript(
                         "window.print = function(){ if(window.AndroidPrint){ window.AndroidPrint.printPage(); } };",
                         null
@@ -106,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
                 try {
-                    fileChooserLauncher.launch(Intent.createChooser(intent, "Select Backup JSON"));
+                    startActivityForResult(Intent.createChooser(intent, "Select Backup JSON"), FILE_CHOOSER_REQUEST_CODE);
                 } catch (ActivityNotFoundException e) {
                     filePathCallback = null;
                     Toast.makeText(MainActivity.this, "No file picker available", Toast.LENGTH_SHORT).show();
@@ -116,22 +99,38 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                webView.evaluateJavascript(
-                        "(function(){ var b = document.getElementById('btn-back-party'); if(b){ b.click(); return 'handled'; } return 'exit'; })()",
-                        val -> {
-                            if (val == null || !val.contains("handled")) {
-                                setEnabled(false);
-                                getOnBackPressedDispatcher().onBackPressed();
-                            }
-                        }
-                );
-            }
-        });
-
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST_CODE && filePathCallback != null) {
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                results = new Uri[]{data.getData()};
+            }
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (webView != null) {
+            webView.evaluateJavascript(
+                    "(function(){ var b = document.getElementById('btn-back-party'); if(b){ b.click(); return 'handled'; } return 'exit'; })()",
+                    val -> {
+                        if (val == null || !val.contains("handled")) {
+                            runOnUiThread(this::finish);
+                        }
+                    }
+            );
+        } else {
+            super.onBackPressed();
+        }
     }
 
     private void openExternalIntent(Intent intent) {
